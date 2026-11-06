@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño MAXIFARMA.
+ * Azul y rojo tomados exactamente del SVG original del logotipo:
+ *   rgb(12.548828%, 14.898682%, 33.729553%) → #202656
+ *   rgb(94.119263%, 30.979919%, 32.159424%) → #F04F52
+ * El rojo NO se usa para texto pequeño (contraste 3.6:1 sobre blanco): solo acentos.
+ */
+:root {
+  --mx-navy: #202656;
+  --mx-navy-deep: #172040;
+  --mx-navy-soft: #2e3670;
+  --mx-pulse: #f04f52;
+  --mx-slate: #98a9b6;
+  --mx-ice: #f5f8fb;
+  --mx-mist: #eaf0f5;
+  --mx-white: #ffffff;
+  --mx-ink: #182238;
+  --mx-muted: #5b687d; /* 5.6:1 sobre blanco (AA) */
+  --mx-border: #e3eaf0;
+  --mx-success: #187d65;
+  --mx-warning: #ab6a14;
+  --mx-danger: #b93543;
+}
+
+@theme inline {
+  --color-navy: var(--mx-navy);
+  --color-navy-deep: var(--mx-navy-deep);
+  --color-navy-soft: var(--mx-navy-soft);
+  --color-pulse: var(--mx-pulse);
+  --color-slate-brand: var(--mx-slate);
+  --color-ice: var(--mx-ice);
+  --color-mist: var(--mx-mist);
+  --color-ink: var(--mx-ink);
+  --color-muted: var(--mx-muted);
+  --color-line: var(--mx-border);
+  --color-success: var(--mx-success);
+  --color-warning: var(--mx-warning);
+  --color-danger: var(--mx-danger);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(23 32 64 / 0.04), 0 8px 24px -12px rgb(23 32 64 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(23 32 64 / 0.05), 0 24px 48px -20px rgb(23 32 64 / 0.28);
+
+  --animate-pulse-draw: pulse-draw 3.2s cubic-bezier(0.65, 0, 0.35, 1) 0.3s both;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
+
+  @keyframes pulse-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--mx-white);
+  color: var(--mx-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--mx-navy);
+  color: var(--mx-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mx-navy);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--mx-white);
+}
+
+/* Revelado al hacer scroll (ver components/ui/reveal.tsx). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+/* Sin JS el contenido nunca queda oculto. */
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(32 38 86 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(32 38 86 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
