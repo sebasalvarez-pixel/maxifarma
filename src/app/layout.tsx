@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Saira_Condensed } from "next/font/google";
+import { Manrope, Sora } from "next/font/google";
 import { holding } from "@/config/group";
 import "./globals.css";
 
@@ -9,9 +9,9 @@ const manrope = Manrope({
   display: "swap",
 });
 
-// Tipografía de títulos de MAXAR (la de su sitio actual).
-const saira = Saira_Condensed({
-  variable: "--font-saira-condensed",
+// Tipografía de títulos de MAXAR (elegida por el cliente: Sora).
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${manrope.variable} ${saira.variable} no-js h-full antialiased`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="es-CO" className={`${manrope.variable} ${sora.variable} no-js h-full antialiased`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* Quita .no-js antes del primer pintado para que [data-reveal] funcione solo con JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }} />

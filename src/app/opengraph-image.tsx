@@ -18,7 +18,7 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: "100%" }}>
           <img src={logo} width={360} height={112} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.02, maxWidth: 980 }}>CONSTRUIMOS EMPRESAS QUE TRANSFORMAN VIDAS</div>
+            <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.05, maxWidth: 980 }}>Construimos empresas que transforman vidas</div>
             <div style={{ width: 96, height: 8, background: "#DE3226", marginTop: 26 }} />
             <div style={{ fontSize: 28, color: "rgba(255,255,255,0.8)", marginTop: 24 }}>{`${holding.tagline} · MAXIFARMA · D&M Dotaciones`}</div>
           </div>

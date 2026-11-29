@@ -91,7 +91,7 @@ export function MaxarHeader() {
         <ul className="py-4">
           {nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 font-[family-name:var(--font-display-maxar)] text-2xl font-semibold uppercase text-white">
+              <a href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 font-[family-name:var(--font-display-maxar)] text-2xl font-semibold tracking-tight text-white">
                 {n.label}
               </a>
             </li>

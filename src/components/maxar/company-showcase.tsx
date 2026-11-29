@@ -47,7 +47,7 @@ export function CompanyShowcase({ companies, previews }: { companies: Company[];
 
             <div className="flex min-h-0 flex-1 flex-col gap-6 p-6 sm:p-8 lg:flex-row">
               <div className="flex min-w-0 flex-1 flex-col">
-                <h3 className="font-[family-name:var(--font-display-maxar)] text-3xl font-bold leading-tight sm:text-4xl">{c.legalName}</h3>
+                <h3 className="font-[family-name:var(--font-display-maxar)] text-2xl font-bold leading-tight tracking-[-0.03em] sm:text-3xl">{c.legalName}</h3>
                 <p className="mt-2 italic text-white/85">«{c.tagline}»</p>
                 <p className={cn("mt-4 leading-relaxed text-white/75 transition-opacity duration-500", on ? "opacity-100" : "lg:line-clamp-3 lg:opacity-80")}>{c.summary}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">

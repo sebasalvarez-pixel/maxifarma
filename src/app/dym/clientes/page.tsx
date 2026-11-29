@@ -4,6 +4,7 @@ import { Info } from "lucide-react";
 import { dymClients, dymClientsNote, dymLines } from "@/config/dym";
 import { Reveal } from "@/components/ui/reveal";
 import { DymButton, DymKicker, DymPageHero, DymTitle } from "@/components/dym/ui";
+import { DymCoverage } from "@/components/dym/coverage";
 
 export const metadata: Metadata = {
   title: "Clientes y marcas",
@@ -48,10 +49,20 @@ export default function ClientesDym() {
         </div>
       </section>
 
+      <section aria-labelledby="cob-t" className="border-t border-dym-line py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <DymKicker n="02">Presencia regional</DymKicker>
+          <DymTitle id="cob-t" className="text-4xl sm:text-5xl">Cobertura en el Huila</DymTitle>
+          <div className="mt-12">
+            <DymCoverage clients={dymClients} />
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="mar-t" className="bg-dym-mist py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <DymKicker n="02">Respaldo comercial</DymKicker>
+            <DymKicker n="03">Respaldo comercial</DymKicker>
             <DymTitle id="mar-t" className="text-4xl sm:text-5xl">Marcas aliadas</DymTitle>
             <p className="mt-6 text-dym-muted">Insumos médico-quirúrgicos con aliados y marcas reconocidas que respaldan la prestación de los servicios de salud de nuestros clientes.</p>
             <ul className="mt-8 flex flex-wrap gap-2">
@@ -62,7 +73,7 @@ export default function ClientesDym() {
             <p className="mt-4 text-xs text-dym-muted">{insumos.brandsNote}</p>
           </div>
           <div>
-            <DymKicker n="03">Limpieza y desinfección</DymKicker>
+            <DymKicker n="04">Limpieza y desinfección</DymKicker>
             <DymTitle className="text-4xl sm:text-5xl">Certificaciones de los productos aliados</DymTitle>
             <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {limpieza.certifications!.map((c) => (

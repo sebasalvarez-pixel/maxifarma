@@ -7,6 +7,7 @@ import { dym, dymClients, dymLines } from "@/config/dym";
 import { whatsappUrl } from "@/lib/links";
 import { Reveal } from "@/components/ui/reveal";
 import { DymButton, DymKicker, DymTitle } from "@/components/dym/ui";
+import { DymCoverage } from "@/components/dym/coverage";
 
 export const metadata: Metadata = {
   title: { absolute: "D&M Dotaciones Médicas y Suministros S.A.S. — Portafolio de productos y servicios" },
@@ -143,11 +144,25 @@ export default function DymHome() {
         </div>
       </section>
 
+      {/* Cobertura */}
+      <section aria-labelledby="cob-t" className="bg-dym-mist py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <DymKicker n="04">Presencia regional</DymKicker>
+            <DymTitle id="cob-t" className="text-4xl sm:text-5xl lg:text-6xl">Cobertura en el Huila</DymTitle>
+            <p className="mt-6 max-w-2xl text-lg text-dym-muted">Municipios donde se encuentran las instituciones prestadoras de servicios de salud que confían en nuestra operación de suministro. Seleccione un municipio para ubicarlo en el mapa.</p>
+          </Reveal>
+          <div className="mt-12">
+            <DymCoverage clients={dymClients} />
+          </div>
+        </div>
+      </section>
+
       {/* Valores */}
       <section aria-labelledby="val-t" className="on-dark bg-dym-petrol py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <DymKicker n="04" light>Cultura organizacional</DymKicker>
+            <DymKicker n="05" light>Cultura organizacional</DymKicker>
             <DymTitle id="val-t" light className="text-4xl sm:text-5xl lg:text-6xl">Nuestros valores</DymTitle>
           </Reveal>
           <ol className="mt-12 grid gap-px overflow-hidden bg-white/10 sm:grid-cols-2 lg:grid-cols-4">

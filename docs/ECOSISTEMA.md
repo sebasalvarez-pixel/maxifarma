@@ -2,7 +2,7 @@
 
 | Ruta | Sitio | Identidad |
 |---|---|---|
-| `/` | MAXAR Holding Group (portal corporativo) | Navy `#0F2040`, azul `#337FAF`, rojo `#DE3226` (del sitio maxarholding.com) · Saira Condensed + Source Sans 3 |
+| `/` | MAXAR Holding Group (portal corporativo) | Navy `#0F2040`, azul `#337FAF`, rojo `#DE3226` (del sitio maxarholding.com) · Sora + Inter (elegidas por el cliente) |
 | `/maxifarma/*` | MAXIFARMA (desarrollo existente, conservado) | Azul `#202656`, rojo `#F04F52` · Manrope |
 | `/dym/*` | D&M Dotaciones Médicas y Suministros S.A.S. | Petróleo `#0C3B54`, celeste `#1E9CD7`, lima `#8FBE3F` (exactos del brochure) · Barlow / Barlow Condensed |
 | `/admin` | Panel del grupo (solicitudes de las tres marcas) | — |

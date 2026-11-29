@@ -29,7 +29,7 @@ function Eyebrow({ children, light }: { children: React.ReactNode; light?: boole
 
 function H2({ id, children, light, className = "" }: { id?: string; children: React.ReactNode; light?: boolean; className?: string }) {
   return (
-    <h2 id={id} className={`${display} mt-5 text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-6xl ${light ? "text-white" : "text-mx-ink"} ${className}`}>
+    <h2 id={id} className={`${display} mt-5 text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-5xl ${light ? "text-white" : "text-mx-ink"} ${className}`}>
       {children}
     </h2>
   );
@@ -45,13 +45,13 @@ function Hero() {
         <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div className="motion-safe:animate-fade-up">
             <Eyebrow light>Grupo empresarial · {holding.hq.city}, {holding.hq.region} · Colombia</Eyebrow>
-            <h1 className={`${display} mt-6 text-[2.9rem] font-bold uppercase leading-[0.92] sm:text-7xl lg:text-[5.6rem]`}>
+            <h1 className={`${display} mt-6 text-[2.5rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.6rem]`}>
               Construimos empresas que <span className="text-mx-bronze">transforman</span> vidas
             </h1>
           </div>
           <div className="motion-safe:animate-fade-up lg:pb-3" style={{ animationDelay: "120ms" }}>
             <p className="text-lg leading-relaxed text-white/80">{holding.intro}</p>
-            <p className={`${display} mt-4 text-lg font-semibold uppercase tracking-[0.18em] text-white/60`}>{holding.tagline}</p>
+            <p className={`${display} mt-4 text-base font-semibold tracking-[0.04em] text-white/60`}>{holding.tagline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#empresas" className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-mx-red px-6 font-semibold text-white transition-colors hover:bg-[#c42a20]">
                 Conocer nuestras empresas <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -79,7 +79,7 @@ function Indicators() {
           <Reveal key={k.label} delay={i * 80} className="border-mx-stone py-9 pr-4 odd:border-r lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
             <dt className="sr-only">{k.label}</dt>
             <dd>
-              <span className={`${display} block text-5xl font-bold text-mx-ink lg:text-6xl`}>{k.value}</span>
+              <span className={`${display} block text-4xl font-bold tracking-[-0.03em] text-mx-ink lg:text-5xl`}>{k.value}</span>
               <span className="mt-2 block font-semibold text-mx-text">{k.label}</span>
               <span className="block text-sm text-mx-muted">{k.detail}</span>
             </dd>
@@ -193,13 +193,13 @@ function Purpose() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <Reveal>
             <Eyebrow light>Nuestra esencia · Propósito y promesa</Eyebrow>
-            <H2 id="proposito-t" light className="uppercase">
+            <H2 id="proposito-t" light>
               Construimos empresas que transforman vidas
             </H2>
           </Reveal>
           <Reveal delay={100}>
             <p className="text-lg leading-relaxed text-white/80">{holding.purpose}</p>
-            <p className={`${display} mt-5 text-xl font-semibold uppercase tracking-[0.16em] text-mx-bronze`}>{holding.tagline}</p>
+            <p className={`${display} mt-5 text-lg font-semibold tracking-[0.03em] text-mx-bronze`}>{holding.tagline}</p>
           </Reveal>
         </div>
         <ol className="mt-16 grid gap-px overflow-hidden rounded-[4px] bg-white/10 md:grid-cols-3">

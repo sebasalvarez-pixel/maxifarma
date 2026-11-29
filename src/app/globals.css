@@ -64,8 +64,8 @@
   --color-dym-line: #D5DDE2;
   --color-dym-mist: #F0F4F6;
 
-  --font-display-maxar: var(--font-saira-condensed), "Arial Narrow", Arial, sans-serif;
-  --font-body-maxar: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display-maxar: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body-maxar: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display-dym: var(--font-barlow-condensed), "Arial Narrow", Arial, sans-serif;
   --font-body-dym: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
 
