@@ -77,9 +77,9 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   };
 });
 
-export async function requireUser(next = "/mi-cuenta") {
+export async function requireUser(next = "/maxifarma/mi-cuenta") {
   const user = await getSessionUser();
-  if (!user) redirect(`/ingresar?next=${encodeURIComponent(next)}`);
+  if (!user) redirect(`/maxifarma/ingresar?next=${encodeURIComponent(next)}`);
   return user;
 }
 
@@ -89,10 +89,10 @@ export async function requireUser(next = "/mi-cuenta") {
  */
 export async function requireStaff(permission?: Permission, opts: { allowWithoutMfa?: boolean } = {}) {
   const user = await requireUser("/admin");
-  if (!user.staff || !user.permissions.has("panel.acceder")) redirect("/mi-cuenta");
+  if (!user.staff || !user.permissions.has("panel.acceder")) redirect("/maxifarma/mi-cuenta");
   if (!user.demo && staffMfaRequired() && !opts.allowWithoutMfa) {
     if (!user.mfaEnrolled) redirect("/admin/seguridad?requerido=1");
-    if (user.aal !== "aal2") redirect("/ingresar/verificar");
+    if (user.aal !== "aal2") redirect("/maxifarma/ingresar/verificar");
   }
   if (permission && !user.permissions.has(permission)) redirect("/admin/sin-acceso");
   return user;

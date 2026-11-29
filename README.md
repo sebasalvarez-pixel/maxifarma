@@ -1,4 +1,8 @@
-# MAXIFARMA INC SAS — Plataforma web
+# Ecosistema MAXAR Holding Group
+
+Portal corporativo de MAXAR (`/`), MAXIFARMA (`/maxifarma`) y D&M Dotaciones Médicas y Suministros (`/dym`). Ver `docs/ECOSISTEMA.md`.
+
+## MAXIFARMA INC SAS — Plataforma web
 
 Sitio institucional + e-commerce condicionado a habilitación sanitaria + portal B2B + panel administrativo.
 Estado: **Fases 1 y 2 completadas** (sitio público, tienda en vista previa, base de datos, usuarios, roles, panel y CMS básico). No está en producción.

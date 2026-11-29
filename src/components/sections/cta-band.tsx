@@ -24,7 +24,7 @@ export async function CtaBand({
             <p className="mt-4 text-lg text-muted">{text}</p>
           </div>
           <div className="relative mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-            <ButtonLink href="/cotizar" size="lg">
+            <ButtonLink href="/maxifarma/cotizar" size="lg">
               Solicitar cotización <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
             </ButtonLink>
             <ButtonLink href={whatsappUrl("Hola MAXIFARMA, quisiera recibir asesoría institucional.", contact.whatsapp)} external variant="secondary" size="lg">

@@ -204,7 +204,7 @@ export function ContactForm({
           />
           <span>
             Autorizo a {"MAXIFARMA INC SAS"} el tratamiento de mis datos personales para atender esta solicitud, conforme a la{" "}
-            <Link href="/legal/tratamiento-de-datos" className="font-semibold text-navy underline underline-offset-2">
+            <Link href="/maxifarma/legal/tratamiento-de-datos" className="font-semibold text-navy underline underline-offset-2">
               política de tratamiento de datos
             </Link>{" "}
             (Ley 1581 de 2012). <span className="text-danger" aria-hidden>*</span>

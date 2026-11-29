@@ -15,7 +15,7 @@ export function ProductCard({ product, category, purchasable }: { product: Produ
   const a = availabilityOf(product.stock);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
-      <Link href={`/producto/${product.slug}`} className="relative block" tabIndex={-1} aria-hidden>
+      <Link href={`/maxifarma/producto/${product.slug}`} className="relative block" tabIndex={-1} aria-hidden>
         <ProductVisual icon={category?.icon ?? "ShieldPlus"} className="aspect-[4/3] transition-transform duration-500 group-hover:scale-[1.02]" />
         {product.isDemo && (
           <span className="absolute left-3 top-3 rounded bg-warning px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-white">Demo</span>
@@ -24,7 +24,7 @@ export function ProductCard({ product, category, purchasable }: { product: Produ
       <div className="flex flex-1 flex-col p-5">
         {category && <p className="text-xs font-semibold uppercase tracking-wider text-muted">{category.name}</p>}
         <h3 className="mt-1.5 font-bold leading-snug text-navy">
-          <Link href={`/producto/${product.slug}`} className="hover:underline">
+          <Link href={`/maxifarma/producto/${product.slug}`} className="hover:underline">
             {product.name}
           </Link>
         </h3>
@@ -38,7 +38,7 @@ export function ProductCard({ product, category, purchasable }: { product: Produ
             {purchasable ? (
               <AddToCartButton productId={product.id} disabled={a === "agotado"} size="sm" className="w-full" />
             ) : (
-              <ButtonLink href={`/cotizar?producto=${encodeURIComponent(product.sku)}`} size="sm" variant="secondary" className="w-full">
+              <ButtonLink href={`/maxifarma/cotizar?producto=${encodeURIComponent(product.sku)}`} size="sm" variant="secondary" className="w-full">
                 Consultar disponibilidad
               </ButtonLink>
             )}

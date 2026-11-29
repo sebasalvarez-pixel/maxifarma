@@ -14,12 +14,18 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Solicitudes" };
 const STATES = ["nuevo", "en_gestion", "cerrado"] as const;
+const BRANDS = [
+  { value: "maxifarma", label: "MAXIFARMA", color: "#202656" },
+  { value: "dym", label: "D&M", color: "#0C3B54" },
+  { value: "maxar", label: "MAXAR", color: "#0E1726" },
+] as const;
 
 export default async function SolicitudesPage({ searchParams }: PageProps<"/admin/solicitudes">) {
   const user = await requireStaff("solicitudes.gestionar");
-  const estado = (await searchParams).estado;
-  const status = STATES.find((s) => s === estado);
-  const rows = await listContactRequests(user, status);
+  const sp = await searchParams;
+  const status = STATES.find((s) => s === sp.estado);
+  const brand = BRANDS.find((b) => b.value === sp.empresa)?.value;
+  const rows = await listContactRequests(user, status, brand);
 
   return (
     <>
@@ -32,6 +38,18 @@ export default async function SolicitudesPage({ searchParams }: PageProps<"/admi
           </ButtonLink>
         }
       />
+      <nav aria-label="Filtrar por empresa" className="mb-3 flex flex-wrap gap-2">
+        {[{ value: undefined, label: "Todas las empresas" }, ...BRANDS].map((b) => (
+          <a
+            key={b.label}
+            href={`/admin/solicitudes?${new URLSearchParams({ ...(status ? { estado: status } : {}), ...(b.value ? { empresa: b.value } : {}) })}`}
+            aria-current={brand === b.value ? "page" : undefined}
+            className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold text-navy aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white"
+          >
+            {b.label}
+          </a>
+        ))}
+      </nav>
       <FilterTabs
         base="/admin/solicitudes"
         current={status}
@@ -46,6 +64,9 @@ export default async function SolicitudesPage({ searchParams }: PageProps<"/admi
               <details className="group rounded-lg border border-line bg-white open:shadow-[var(--shadow-card)]">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
                   <StatusBadge status={r.status} />
+                  <span className="rounded px-2 py-0.5 text-xs font-bold text-white" style={{ background: BRANDS.find((b) => b.value === r.brand)?.color }}>
+                    {BRANDS.find((b) => b.value === r.brand)?.label}
+                  </span>
                   <span className="font-semibold text-ink">{r.organization || r.name}</span>
                   <span className="text-sm text-muted">{REQUEST_TYPES[r.type as RequestType] ?? r.type}</span>
                   <span className="ml-auto text-sm text-muted">{fmtDate(r.created_at)}</span>
@@ -60,7 +81,23 @@ export default async function SolicitudesPage({ searchParams }: PageProps<"/admi
                       {r.city && <div><dt className="text-muted">Ciudad</dt><dd className="font-medium">{r.city}</dd></div>}
                       {r.assigned_name && <div><dt className="text-muted">Asignada a</dt><dd className="font-medium">{r.assigned_name}</dd></div>}
                     </dl>
-                    <p className="mt-4 whitespace-pre-wrap rounded-lg bg-ice p-4 text-sm leading-relaxed text-ink">{r.message}</p>
+                    {r.details?.referencias?.length ? (
+                      <div className="mt-4 rounded-lg border border-line">
+                        <p className="border-b border-line bg-ice px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                          Cotización · fecha requerida {r.details.fechaRequerida} · {r.details.lineas?.join(", ")}
+                        </p>
+                        <table className="w-full text-sm">
+                          <thead className="text-left text-xs text-muted"><tr><th className="px-4 py-2">Referencia</th><th className="px-4 py-2">Cantidad</th></tr></thead>
+                          <tbody className="divide-y divide-line">
+                            {r.details.referencias.map((it, i) => (
+                              <tr key={i}><td className="px-4 py-2">{it.reference}</td><td className="px-4 py-2 tabular-nums">{it.quantity} {it.unit}</td></tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <p className="mt-4 whitespace-pre-wrap rounded-lg bg-ice p-4 text-sm leading-relaxed text-ink">{r.message}</p>
+                    )}
                   </div>
                   <ActionForm action={updateContactRequest} submitLabel="Actualizar" compact>
                     <>

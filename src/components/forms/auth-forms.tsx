@@ -39,7 +39,7 @@ export function SignInForm({ next }: { next?: string }) {
         {(a) => <input {...a} type="password" autoComplete="current-password" required className={inputCls} />}
       </FormField>
       <div className="flex justify-end">
-        <Link href="/recuperar" className="text-sm font-semibold text-navy hover:underline">
+        <Link href="/maxifarma/recuperar" className="text-sm font-semibold text-navy hover:underline">
           ¿Olvidó su contraseña?
         </Link>
       </div>
@@ -67,7 +67,7 @@ export function SignUpForm() {
         <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-navy" aria-invalid={Boolean(err(s, "consent"))} />
         <span>
           Autorizo el tratamiento de mis datos personales conforme a la{" "}
-          <Link href="/legal/tratamiento-de-datos" className="font-semibold text-navy underline">
+          <Link href="/maxifarma/legal/tratamiento-de-datos" className="font-semibold text-navy underline">
             política de tratamiento de datos
           </Link>
           .

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
-import { site } from "@/config/site";
+import { Fraunces, Manrope } from "next/font/google";
+import { holding } from "@/config/group";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -9,34 +9,35 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// Tipografía editorial de MAXAR (también en la barra del grupo de cada empresa).
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(holding.url),
   title: {
-    default: `${site.legalName} — Soluciones farmacéuticas`,
-    template: `%s | ${site.shortName}`,
+    default: `${holding.name} — ${holding.claim}`,
+    template: `%s | ${holding.name}`,
   },
-  description: site.description,
-  applicationName: site.shortName,
-  icons: { icon: "/branding/maxifarma-isotipo.svg" },
-  openGraph: {
-    type: "website",
-    locale: "es_CO",
-    siteName: site.legalName,
-    title: site.tagline,
-    description: site.description,
-  },
+  description: holding.intro,
+  applicationName: holding.name,
+  openGraph: { type: "website", locale: "es_CO", siteName: holding.name },
   robots: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#202656",
+  themeColor: "#0E1726",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${manrope.variable} no-js h-full antialiased`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="es-CO" className={`${manrope.variable} ${fraunces.variable} no-js h-full antialiased`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* Quita .no-js antes del primer pintado para que [data-reveal] funcione solo con JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }} />

@@ -22,7 +22,7 @@ export function Logo({ className, priority, linked = true }: { className?: strin
   );
   if (!linked) return img;
   return (
-    <Link href="/" aria-label="MAXIFARMA INC SAS — Inicio" className="inline-flex shrink-0 rounded-lg">
+    <Link href="/maxifarma" aria-label="MAXIFARMA INC SAS — Inicio" className="inline-flex shrink-0 rounded-lg">
       {img}
     </Link>
   );

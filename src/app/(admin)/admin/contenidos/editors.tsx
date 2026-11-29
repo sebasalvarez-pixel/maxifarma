@@ -22,7 +22,7 @@ export function BannerEditor({ banner, canPublish }: { banner?: BannerRow | null
           <FormField name="cta_label" label="Texto del botón" optional error={e.cta_label}>
             {(a) => <input {...a} defaultValue={banner?.cta_label ?? ""} maxLength={40} className={inputCls} />}
           </FormField>
-          <FormField name="cta_href" label="Enlace del botón" optional error={e.cta_href} hint="/catalogo o https://…">
+          <FormField name="cta_href" label="Enlace del botón" optional error={e.cta_href} hint="/maxifarma/catalogo o https://…">
             {(a) => <input {...a} defaultValue={banner?.cta_href ?? ""} className={inputCls} />}
           </FormField>
           <FormField name="placement" label="Ubicación" error={e.placement}>

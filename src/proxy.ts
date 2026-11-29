@@ -6,7 +6,7 @@ import { createServerClient } from "@supabase/ssr";
  * 2) Redirección optimista de rutas privadas sin cookie de sesión.
  * La autorización REAL se verifica en servidor (requireStaff/requireUser + RLS).
  */
-const PRIVATE = [/^\/admin(\/|$)/, /^\/mi-cuenta(\/|$)/];
+const PRIVATE = [/^\/admin(\/|$)/, /^\/maxifarma\/mi-cuenta(\/|$)/];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -31,7 +31,7 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   if (!hasSession && PRIVATE.some((r) => r.test(path))) {
-    const to = new URL("/ingresar", request.url);
+    const to = new URL("/maxifarma/ingresar", request.url);
     to.searchParams.set("next", path);
     return NextResponse.redirect(to);
   }

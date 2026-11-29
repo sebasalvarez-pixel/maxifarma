@@ -1,12 +1,12 @@
 import { whatsappUrl } from "@/lib/links";
 
-export function WhatsAppFab({ number }: { number: string }) {
+export function WhatsAppFab({ number, message = "Hola MAXIFARMA, quisiera recibir información." }: { number: string; message?: string }) {
   return (
     <a
-      href={whatsappUrl("Hola MAXIFARMA, quisiera recibir información.", number)}
+      href={whatsappUrl(message, number)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribir a MAXIFARMA por WhatsApp (se abre en una nueva pestaña)"
+      aria-label="Escribir por WhatsApp (se abre en una nueva pestaña)"
       className="group fixed bottom-5 right-5 z-40 inline-flex h-14 items-center gap-2 rounded-xl bg-[#1f7a4d] pl-4 pr-4 text-white shadow-[0_12px_30px_-10px_rgb(0_0_0/0.45)] transition-all duration-300 hover:bg-[#186640] sm:bottom-7 sm:right-7 sm:pr-5"
     >
       <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6 fill-current">

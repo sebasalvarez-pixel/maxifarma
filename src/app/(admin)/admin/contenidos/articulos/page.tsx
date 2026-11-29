@@ -39,7 +39,7 @@ export default async function ArticulosPage({ searchParams }: PageProps<"/admin/
                   <td className="px-4 py-3">
                     <Link href={`/admin/contenidos/articulos/${p.id}`} className="font-semibold text-navy hover:underline">{p.title}</Link>
                     {p.status === "publicado" && (
-                      <Link href={`/recursos/${p.slug}`} className="ml-2 inline-flex items-center gap-1 text-xs text-muted hover:text-navy" target="_blank">
+                      <Link href={`/maxifarma/recursos/${p.slug}`} className="ml-2 inline-flex items-center gap-1 text-xs text-muted hover:text-navy" target="_blank">
                         Ver <ExternalLink aria-hidden className="h-3 w-3" />
                       </Link>
                     )}

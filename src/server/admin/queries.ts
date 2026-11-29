@@ -6,6 +6,8 @@ export interface ContactRequestRow {
   id: string; type: string; name: string; email: string; phone: string | null; organization: string | null; nit: string | null;
   city: string | null; message: string; status: "nuevo" | "en_gestion" | "cerrado"; internal_notes: string | null; created_at: string;
   assigned_name: string | null;
+  brand: "maxar" | "maxifarma" | "dym";
+  details: { lineas?: string[]; referencias?: { reference: string; quantity: number; unit?: string }[]; fechaRequerida?: string; cargo?: string | null };
 }
 export interface OrganizationRow {
   id: string; legal_name: string; nit: string; city: string | null; email: string | null; phone: string | null; status: string;
@@ -38,13 +40,13 @@ export const dashboardCounts = (u: SessionUser) =>
     return r;
   });
 
-export const listContactRequests = (u: SessionUser, status?: string) =>
+export const listContactRequests = (u: SessionUser, status?: string, brand?: string) =>
   withUser(u, (tx) =>
     tx.query<ContactRequestRow>(
       `select c.*, p.full_name as assigned_name from public.contact_requests c
        left join public.profiles p on p.id = c.assigned_to
-       where ($1::text is null or c.status = $1) order by c.created_at desc limit 200`,
-      [status ?? null],
+       where ($1::text is null or c.status = $1) and ($2::text is null or c.brand = $2) order by c.created_at desc limit 200`,
+      [status ?? null, brand ?? null],
     ),
   );
 

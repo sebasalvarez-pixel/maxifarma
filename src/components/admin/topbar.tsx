@@ -99,7 +99,7 @@ export function ProfileMenu({ name, email, roles }: { name: string; email: strin
           <Link href="/admin/seguridad" className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-ink hover:bg-ice">
             <ShieldCheck aria-hidden className="h-4 w-4" /> Seguridad de la cuenta
           </Link>
-          <Link href="/" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-ink hover:bg-ice">
+          <Link href="/maxifarma" className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-ink hover:bg-ice">
             <ExternalLink aria-hidden className="h-4 w-4" /> Ver sitio público
           </Link>
           <form action={signOut}>

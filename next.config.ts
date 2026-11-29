@@ -34,6 +34,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /** Rutas anteriores de MAXIFARMA (antes en la raíz): redirección permanente a /maxifarma. */
+  async redirects() {
+    const roots = ["nosotros", "soluciones", "especialidades", "catalogo", "producto", "carrito", "instituciones", "cotizar", "contacto", "recursos", "legal", "ingresar", "registro", "recuperar", "restablecer-clave", "mi-cuenta"];
+    return roots.flatMap((r) => [
+      { source: `/${r}`, destination: `/maxifarma/${r}`, permanent: true },
+      { source: `/${r}/:path*`, destination: `/maxifarma/${r}/:path*`, permanent: true },
+    ]);
+  },
   async headers() {
     return [
       {

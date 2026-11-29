@@ -17,7 +17,7 @@ export async function updateProfile(_: FormState, fd: FormData): Promise<FormSta
     .safeParse({ fullName: fd.get("fullName"), phone: fd.get("phone") ?? "" });
   if (!p.success) return { status: "error", message: "Revise los datos.", fields: fields(p.error) };
   await withUser(user, (tx) => tx.query("update public.profiles set full_name = $1, phone = $2 where id = auth.uid()", [p.data.fullName, p.data.phone || null]));
-  revalidatePath("/mi-cuenta");
+  revalidatePath("/maxifarma/mi-cuenta");
   return { status: "ok", message: "Datos actualizados." };
 }
 
@@ -34,7 +34,7 @@ export async function updateConsents(_: FormState, fd: FormData): Promise<FormSt
       if (now !== granted) await tx.query("insert into public.customer_consents (user_id, purpose, granted) values (auth.uid(), $1, $2)", [purpose, granted]);
     }
   });
-  revalidatePath("/mi-cuenta");
+  revalidatePath("/maxifarma/mi-cuenta");
   return { status: "ok", message: "Preferencias guardadas." };
 }
 
@@ -63,6 +63,6 @@ export async function registerOrganization(_: FormState, fd: FormData): Promise<
     if (/duplicate|unique/i.test(m)) return { status: "error", message: "Ese NIT ya está registrado. Si pertenece a su institución, contáctenos.", fields: { nit: "NIT ya registrado." } };
     return { status: "error", message: "No fue posible registrar la institución." };
   }
-  revalidatePath("/mi-cuenta");
+  revalidatePath("/maxifarma/mi-cuenta");
   return { status: "ok", message: "Solicitud enviada. Le avisaremos cuando su institución sea validada." };
 }

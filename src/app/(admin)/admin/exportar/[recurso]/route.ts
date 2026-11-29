@@ -14,7 +14,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/admin/exportar/[
     const estado = ["nuevo", "en_gestion", "cerrado"].includes(sp.get("estado") ?? "") ? sp.get("estado") : null;
     rows = await withUser(user, (tx) =>
       tx.query(
-        `select created_at as fecha, type as tipo, status as estado, name as nombre, email as correo, phone as telefono,
+        `select created_at as fecha, brand as empresa, type as tipo, status as estado, name as nombre, email as correo, phone as telefono,
                 organization as institucion, nit, city as ciudad, message as mensaje
          from public.contact_requests where ($1::text is null or status = $1) order by created_at desc`,
         [estado],

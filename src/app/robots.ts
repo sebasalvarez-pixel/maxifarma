@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/mi-cuenta", "/checkout", "/carrito"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/maxifarma/mi-cuenta", "/checkout", "/maxifarma/carrito"] },
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };
 }

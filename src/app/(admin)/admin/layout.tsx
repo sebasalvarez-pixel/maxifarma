@@ -19,8 +19,8 @@ async function AdminFrame({ children }: { children: React.ReactNode }) {
   await connection(); // el panel siempre se renderiza por petición
   if (authMode() === "none") return <SetupRequired />;
   const user = await getSessionUser();
-  if (!user) redirect("/ingresar?next=/admin");
-  if (!user.staff) redirect("/mi-cuenta");
+  if (!user) redirect("/maxifarma/ingresar?next=/admin");
+  if (!user.staff) redirect("/maxifarma/mi-cuenta");
   const notifications = await listNotifications(user).catch(() => []);
   const allowed = [...user.permissions];
 

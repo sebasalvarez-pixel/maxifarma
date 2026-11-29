@@ -8,7 +8,7 @@ export function CartButton() {
   const { count } = useCart();
   return (
     <Link
-      href="/carrito"
+      href="/maxifarma/carrito"
       aria-label={count ? `Carrito: ${count} producto${count === 1 ? "" : "s"}` : "Carrito vacío"}
       className="relative inline-flex h-10 items-center gap-2 rounded-lg px-2.5 text-navy transition-colors hover:bg-mist"
     >

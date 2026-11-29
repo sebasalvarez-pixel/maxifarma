@@ -77,16 +77,16 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             <FooterCol
               title="Compañía"
               links={[
-                { label: "Nosotros", href: "/nosotros" },
-                { label: "Instituciones", href: "/instituciones" },
-                { label: "Productos", href: "/catalogo" },
-                { label: "Recursos", href: "/recursos" },
-                { label: "Contacto", href: "/contacto" },
-                { label: "Solicitar cotización", href: "/cotizar" },
+                { label: "Nosotros", href: "/maxifarma/nosotros" },
+                { label: "Instituciones", href: "/maxifarma/instituciones" },
+                { label: "Productos", href: "/maxifarma/catalogo" },
+                { label: "Recursos", href: "/maxifarma/recursos" },
+                { label: "Contacto", href: "/maxifarma/contacto" },
+                { label: "Solicitar cotización", href: "/maxifarma/cotizar" },
               ]}
             />
-            <FooterCol title="Soluciones" links={solutions.map((s) => ({ label: s.title, href: `/soluciones/${s.slug}` }))} />
-            <FooterCol title="Especialidades" links={specialties.map((s) => ({ label: s.title, href: `/especialidades/${s.slug}` }))} />
+            <FooterCol title="Soluciones" links={solutions.map((s) => ({ label: s.title, href: `/maxifarma/soluciones/${s.slug}` }))} />
+            <FooterCol title="Especialidades" links={specialties.map((s) => ({ label: s.title, href: `/maxifarma/especialidades/${s.slug}` }))} />
           </div>
         </div>
 
@@ -109,7 +109,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </p>
           <div className="mt-6 flex flex-col gap-4 text-sm text-white/60 lg:flex-row lg:items-center lg:justify-between">
             <p>
-              © {year} {site.legalName}. Todos los derechos reservados.
+              © {year} {site.legalName}. Todos los derechos reservados. Empresa de{" "}
+              <Link href="/" className="font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">
+                MAXAR Holding Group
+              </Link>
+              .
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {legalNav.map((l) => (

@@ -6,11 +6,11 @@ import { authMode } from "@/server/auth/config";
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const nextParam = url.searchParams.get("next") ?? "/mi-cuenta";
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/mi-cuenta";
+  const nextParam = url.searchParams.get("next") ?? "/maxifarma/mi-cuenta";
+  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/maxifarma/mi-cuenta";
   if (code && authMode() === "supabase") {
     const { error } = await (await supabaseServer()).auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(next, url.origin));
   }
-  return NextResponse.redirect(new URL("/ingresar?error=enlace", url.origin));
+  return NextResponse.redirect(new URL("/maxifarma/ingresar?error=enlace", url.origin));
 }

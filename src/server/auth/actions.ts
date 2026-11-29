@@ -15,7 +15,7 @@ export type FormState = { status: "idle" } | { status: "error"; message: string;
 const ip = async () => (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
 
 /** Solo rutas internas relativas: evita redirecciones abiertas. */
-export async function safeNext(next: unknown, fallback = "/mi-cuenta") {
+export async function safeNext(next: unknown, fallback = "/maxifarma/mi-cuenta") {
   return typeof next === "string" && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
 }
 
@@ -37,7 +37,7 @@ export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
   if (error) return { status: "error", message: "Correo o contraseña incorrectos, o cuenta sin confirmar." };
 
   const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (level?.nextLevel === "aal2" && level.currentLevel !== "aal2") redirect(`/ingresar/verificar?next=${encodeURIComponent(await safeNext(fd.get("next")))}`);
+  if (level?.nextLevel === "aal2" && level.currentLevel !== "aal2") redirect(`/maxifarma/ingresar/verificar?next=${encodeURIComponent(await safeNext(fd.get("next")))}`);
   redirect(await safeNext(fd.get("next")));
 }
 
@@ -97,14 +97,14 @@ export async function updatePassword(_: FormState, fd: FormData): Promise<FormSt
 export async function signOut() {
   if (authMode() === "supabase") await (await supabaseServer()).auth.signOut({ scope: "local" });
   (await cookies()).delete(DEMO_COOKIE);
-  redirect("/");
+  redirect("/maxifarma");
 }
 
 /** Cierra la sesión en todos los dispositivos (revocación). */
 export async function signOutEverywhere() {
   if (authMode() === "supabase") await (await supabaseServer()).auth.signOut({ scope: "global" });
   (await cookies()).delete(DEMO_COOKIE);
-  redirect("/ingresar");
+  redirect("/maxifarma/ingresar");
 }
 
 const DEMO_IDS = new Set([
@@ -117,11 +117,11 @@ const DEMO_IDS = new Set([
 
 /** SOLO desarrollo: entra como un usuario demo. */
 export async function demoSignIn(fd: FormData) {
-  if (authMode() !== "demo") redirect("/ingresar");
+  if (authMode() !== "demo") redirect("/maxifarma/ingresar");
   const id = String(fd.get("userId") ?? "");
-  if (!DEMO_IDS.has(id)) redirect("/ingresar");
+  if (!DEMO_IDS.has(id)) redirect("/maxifarma/ingresar");
   (await cookies()).set(DEMO_COOKIE, encodeDemoSession(id), { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
-  redirect(id.endsWith("5") ? "/mi-cuenta" : "/admin");
+  redirect(id.endsWith("5") ? "/maxifarma/mi-cuenta" : "/admin");
 }
 
 /* ─────────────── MFA (TOTP) ─────────────── */

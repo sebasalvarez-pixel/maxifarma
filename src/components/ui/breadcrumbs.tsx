@@ -8,8 +8,8 @@ export interface Crumb {
   href?: string;
 }
 
-export function Breadcrumbs({ items, dark }: { items: Crumb[]; dark?: boolean }) {
-  const all: Crumb[] = [{ label: "Inicio", href: "/" }, ...items];
+export function Breadcrumbs({ items, dark, home = { label: "Inicio", href: "/maxifarma" } }: { items: Crumb[]; dark?: boolean; home?: Crumb }) {
+  const all: Crumb[] = [home, ...items];
   return (
     <>
       <nav aria-label="Ruta de navegación">

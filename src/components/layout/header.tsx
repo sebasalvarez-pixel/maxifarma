@@ -214,10 +214,10 @@ function MobileMenu({ open, onClose, pathname, phone }: { open: boolean; onClose
           </ul>
         </nav>
         <div className="space-y-3 border-t border-line p-5">
-          <ButtonLink href="/catalogo" className="w-full">
+          <ButtonLink href="/maxifarma/catalogo" className="w-full">
             Ver productos
           </ButtonLink>
-          <ButtonLink href="/cotizar" variant="secondary" className="w-full">
+          <ButtonLink href="/maxifarma/cotizar" variant="secondary" className="w-full">
             Cotización institucional
           </ButtonLink>
           <a href={telUrl(phone)} className="flex items-center gap-2 text-sm text-muted hover:text-navy">
@@ -270,7 +270,7 @@ export function Header({ contact = defaultContact, categories = [] }: HeaderProp
 /** Buscador principal de productos (GET a /catalogo: funciona sin JavaScript). */
 function SearchBar({ id, className }: { id: string; className?: string }) {
   return (
-    <form action="/catalogo" method="get" role="search" className={cn("relative flex", className)}>
+    <form action="/maxifarma/catalogo" method="get" role="search" className={cn("relative flex", className)}>
       <label htmlFor={id} className="sr-only">
         Buscar productos
       </label>
@@ -305,10 +305,10 @@ function HeaderView({ pathname, contact, categories }: { pathname: string; conta
 
   const categoryMenu: NavItem = {
     label: "Categorías",
-    href: "/catalogo",
+    href: "/maxifarma/catalogo",
     children: [
-      ...categories.map((c) => ({ label: c.name, href: `/catalogo?categoria=${c.slug}` })),
-      { label: "Todos los productos", href: "/catalogo", description: "Ver el catálogo completo" },
+      ...categories.map((c) => ({ label: c.name, href: `/maxifarma/catalogo?categoria=${c.slug}` })),
+      { label: "Todos los productos", href: "/maxifarma/catalogo", description: "Ver el catálogo completo" },
     ],
   };
 
@@ -324,7 +324,7 @@ function HeaderView({ pathname, contact, categories }: { pathname: string; conta
             <a href={mailtoUrl(contact.email)} className="inline-flex items-center gap-1.5 hover:text-white">
               <Mail aria-hidden className="h-3.5 w-3.5" /> {contact.email}
             </a>
-            <Link href="/instituciones" className="font-semibold text-white hover:underline">
+            <Link href="/maxifarma/instituciones" className="font-semibold text-white hover:underline">
               Compras institucionales
             </Link>
           </div>
@@ -335,7 +335,7 @@ function HeaderView({ pathname, contact, categories }: { pathname: string; conta
           <Logo priority className={cn("transition-all duration-300", scrolled ? "h-11" : "h-12 lg:h-14")} />
           <SearchBar id="search-desktop" className="hidden flex-1 md:flex lg:max-w-2xl" />
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            <Link href="/mi-cuenta" className="inline-flex h-10 items-center gap-2 rounded-lg px-2.5 text-navy transition-colors hover:bg-mist">
+            <Link href="/maxifarma/mi-cuenta" className="inline-flex h-10 items-center gap-2 rounded-lg px-2.5 text-navy transition-colors hover:bg-mist">
               <UserRound aria-hidden className="h-[1.35rem] w-[1.35rem]" />
               <span className="hidden text-left leading-tight xl:block">
                 <span className="block text-xs text-muted">Hola</span>

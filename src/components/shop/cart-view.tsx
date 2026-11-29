@@ -35,7 +35,7 @@ export function CartView() {
         <ShoppingCart aria-hidden className="h-12 w-12 text-navy/40" strokeWidth={1.25} />
         <h2 className="mt-4 text-xl font-bold text-navy">Su carrito está vacío</h2>
         <p className="mt-2 text-muted">Explore nuestros productos y agréguelos aquí.</p>
-        <ButtonLink href="/catalogo" className="mt-6">
+        <ButtonLink href="/maxifarma/catalogo" className="mt-6">
           Ver productos
         </ButtonLink>
       </div>
@@ -64,7 +64,7 @@ export function CartView() {
             {cart.lines.map((l) => (
               <li key={l.productId} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                 <div className="flex-1">
-                  <Link href={`/producto/${l.slug}`} className="font-bold text-navy hover:underline">
+                  <Link href={`/maxifarma/producto/${l.slug}`} className="font-bold text-navy hover:underline">
                     {l.name}
                   </Link>
                   {l.isDemo && <span className="ml-2 rounded bg-warning px-1.5 py-0.5 text-[0.625rem] font-bold uppercase text-white">Demo</span>}
@@ -110,7 +110,7 @@ export function CartView() {
             ))}
           </ul>
         )}
-        <Link href="/catalogo" className="mt-6 inline-block text-sm font-semibold text-navy hover:underline">
+        <Link href="/maxifarma/catalogo" className="mt-6 inline-block text-sm font-semibold text-navy hover:underline">
           ← Seguir comprando
         </Link>
       </section>
