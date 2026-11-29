@@ -17,7 +17,7 @@ export function CompanyShowcase({ companies, previews }: { companies: Company[];
   const [active, setActive] = useState(companies[0].slug);
 
   return (
-    <div className="flex flex-col gap-6 lg:h-[46rem] lg:flex-row">
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch">
       {companies.map((c) => {
         const on = active === c.slug;
         const dark = c.logo.onDark;
@@ -45,7 +45,7 @@ export function CompanyShowcase({ companies, previews }: { companies: Company[];
               <span className="absolute right-5 top-5 rounded-full bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] backdrop-blur">{c.unit}</span>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-6 p-6 sm:p-8 lg:flex-row">
+            <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8 lg:flex-row">
               <div className="flex min-w-0 flex-1 flex-col">
                 <h3 className="font-[family-name:var(--font-display-maxar)] text-2xl font-bold leading-tight tracking-[-0.03em] sm:text-3xl">{c.legalName}</h3>
                 <p className="mt-2 italic text-white/85">«{c.tagline}»</p>
@@ -55,14 +55,6 @@ export function CompanyShowcase({ companies, previews }: { companies: Company[];
                     <li key={l} className="rounded-[3px] bg-white/12 px-2.5 py-1 text-sm font-semibold">{l}</li>
                   ))}
                 </ul>
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
-                  <Link href={c.href} className="inline-flex h-12 items-center gap-2 rounded-[4px] px-6 font-semibold transition-transform active:scale-[0.98]" style={{ background: dark ? c.colors.accent : "#FFFFFF", color: c.colors.primary }}>
-                    Entrar a {c.shortName} <ArrowUpRight aria-hidden className="h-4 w-4" />
-                  </Link>
-                  <a href={whatsappUrl(`Hola ${c.shortName}, los contacto desde el portal de MAXAR Holding Group.`, c.contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[4px] px-4 text-sm font-semibold text-white/85 hover:bg-white/10">
-                    <MessageCircle aria-hidden className="h-4 w-4" /> WhatsApp
-                  </a>
-                </div>
               </div>
 
               {/* Vista previa del sitio de la empresa */}
@@ -91,6 +83,16 @@ export function CompanyShowcase({ companies, previews }: { companies: Company[];
                   />
                 </span>
               </Link>
+            </div>
+
+            {/* Acciones: siempre visibles, también con la vista previa abierta */}
+            <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-white/10 px-6 py-5 sm:px-8">
+              <Link href={c.href} className="inline-flex h-12 items-center gap-2 rounded-[4px] px-6 font-semibold transition-transform active:scale-[0.98]" style={{ background: dark ? c.colors.accent : "#FFFFFF", color: c.colors.primary }}>
+                Entrar a {c.shortName} <ArrowUpRight aria-hidden className="h-4 w-4" />
+              </Link>
+              <a href={whatsappUrl(`Hola ${c.shortName}, los contacto desde el portal de MAXAR Holding Group.`, c.contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-[4px] px-4 text-sm font-semibold text-white/85 hover:bg-white/10">
+                <MessageCircle aria-hidden className="h-4 w-4" /> WhatsApp
+              </a>
             </div>
           </article>
         );

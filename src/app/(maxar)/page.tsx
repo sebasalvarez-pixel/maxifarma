@@ -162,23 +162,16 @@ function People() {
             </p>
           </Reveal>
         </div>
-        <div className="mt-14 grid gap-3 sm:grid-cols-4 sm:grid-rows-2 lg:gap-4">
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[6px] sm:col-span-2 sm:row-span-2 sm:aspect-auto">
-            <Image src={holding.photos.people} alt="Equipo de MAXAR Holding Group" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-1000 hover:scale-[1.03]" />
+        <div className="mt-14 grid grid-cols-2 gap-3 lg:h-[32rem] lg:grid-cols-[1.7fr_1fr_1fr] lg:gap-4">
+          <Reveal className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[6px] lg:col-span-1 lg:aspect-auto lg:h-full">
+            <Image src={holding.photos.general[0]} alt="Equipo de MAXAR Holding Group en la sede de Neiva" fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover transition-transform duration-1000 hover:scale-[1.03]" />
           </Reveal>
-          {team.slice(0, 4).map((src, i) => (
-            <Reveal key={src} delay={i * 70} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
-              <Image src={src} alt="Colaborador del grupo en su puesto de trabajo" fill sizes="(min-width: 640px) 25vw, 100vw" className="object-cover object-[65%_center] transition-transform duration-1000 hover:scale-[1.05]" />
+          {team.map((src, i) => (
+            <Reveal key={src} delay={80 + i * 80} className="relative aspect-[4/5] overflow-hidden rounded-[6px] lg:aspect-auto lg:h-full">
+              <Image src={src} alt="Integrante del equipo directivo del grupo" fill sizes="(min-width: 1024px) 27vw, 50vw" className="object-cover object-[62%_center] transition-transform duration-1000 hover:scale-[1.05]" />
             </Reveal>
           ))}
         </div>
-        <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:mt-4 lg:gap-4">
-          {team.slice(4).map((src, i) => (
-            <Reveal as="li" key={src} delay={i * 50} className="relative aspect-square overflow-hidden rounded-[6px]">
-              <Image src={src} alt="Colaborador del grupo" fill sizes="(min-width: 640px) 16vw, 33vw" className="object-cover object-[65%_center] transition-transform duration-1000 hover:scale-[1.06]" />
-            </Reveal>
-          ))}
-        </ul>
       </div>
     </section>
   );

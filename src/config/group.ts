@@ -84,7 +84,9 @@ export const holding = {
     people: "/brands/maxar/fotos/equipo-grupo.jpg",
     video: "/brands/maxar/video-maxar.mp4",
     videoPoster: "/brands/maxar/video-poster.jpg",
-    team: ["equipo-01", "equipo-02", "equipo-03", "equipo-04", "equipo-06", "equipo-07", "equipo-08", "equipo-09", "equipo-10", "equipo-11"].map((f) => `/brands/maxar/fotos/${f}.jpg`),
+    /** Retratos destacados (elegidos por el cliente) y fotos generales del equipo. */
+    team: ["/brands/maxar/fotos/equipo-01.jpg", "/brands/maxar/fotos/equipo-02.jpg"],
+    general: ["/brands/maxar/fotos/equipo-interior.jpg"],
   },
 } as const;
 
