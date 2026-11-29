@@ -72,7 +72,7 @@ export const holding = {
   indicators: [
     { value: "2", label: "Empresas del grupo", detail: "Salud, dotaciones y nuevos sectores" },
     { value: "2016", label: "Trayectoria de la unidad de salud", detail: "MAXIFARMA INC SAS" },
-    { value: "17", label: "Colaboradores", detail: "Equipo del grupo" },
+    { value: "Nacional", label: "Cobertura", detail: "Logística oportuna en el país" },
     { value: "Neiva", label: "Sede del grupo", detail: "Huila, Colombia" },
   ],
   contact: { email: "maxifarmainc@gmail.com", hours: "Lun - Vie: 8:00 a.m. - 12:00 m. y 2:00 - 6:00 p.m." },
@@ -81,6 +81,9 @@ export const holding = {
     hero: "/brands/maxar/fotos/equipo-interior.jpg",
     group: "/brands/maxar/fotos/equipo-directivo.jpg",
     contact: "/brands/maxar/fotos/atencion.jpg",
+    people: "/brands/maxar/fotos/equipo-grupo.jpg",
+    video: "/brands/maxar/video-maxar.mp4",
+    videoPoster: "/brands/maxar/video-poster.jpg",
     team: ["equipo-01", "equipo-02", "equipo-03", "equipo-04", "equipo-06", "equipo-07", "equipo-08", "equipo-09", "equipo-10", "equipo-11"].map((f) => `/brands/maxar/fotos/${f}.jpg`),
   },
 } as const;

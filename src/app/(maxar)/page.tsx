@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
-import { companies, companyAddress, holding, type Company } from "@/config/group";
+import { Clock, Mail, MapPin } from "lucide-react";
+import { companies, companyAddress, holding } from "@/config/group";
 import { timeline } from "@/config/content";
 import { formatPhone } from "@/config/site";
-import { mailtoUrl, mapsLinkUrl, telUrl, whatsappUrl } from "@/lib/links";
+import { mailtoUrl, mapsLinkUrl, telUrl } from "@/lib/links";
 import { Reveal } from "@/components/ui/reveal";
 import { MaxarContactForm } from "@/components/ecosystem/maxar-contact-form";
+import { HeroVideo } from "@/components/maxar/hero-video";
+import { CompanyShowcase } from "@/components/maxar/company-showcase";
 
 export const metadata: Metadata = {
   title: { absolute: `${holding.name} — ${holding.claim}` },
@@ -16,16 +17,6 @@ export const metadata: Metadata = {
 
 const display = "font-[family-name:var(--font-display-maxar)]";
 
-const capabilities: { label: string; by: Company["slug"][] }[] = [
-  { label: "Medicamentos de alto costo", by: ["maxifarma", "dym"] },
-  { label: "Medicamentos genéricos y de marca", by: ["maxifarma", "dym"] },
-  { label: "Distribución y logística", by: ["maxifarma", "dym"] },
-  { label: "Dispensación institucional", by: ["maxifarma"] },
-  { label: "Insumos médico-quirúrgicos", by: ["dym"] },
-  { label: "Dispositivos médicos", by: ["dym"] },
-  { label: "Limpieza y desinfección hospitalaria", by: ["dym"] },
-  { label: "Equipos biomédicos: venta, mantenimiento y calibración", by: ["dym"] },
-];
 
 function Eyebrow({ children, light }: { children: React.ReactNode; light?: boolean }) {
   return (
@@ -44,41 +35,35 @@ function H2({ id, children, light, className = "" }: { id?: string; children: Re
   );
 }
 
-/* ───────── Hero ───────── */
+/* ───────── Hero: video institucional completo ───────── */
 function Hero() {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-mx-ink text-white">
-      <Image src={holding.photos.hero} alt="Equipo de MAXAR Holding Group en la sede de Neiva" fill priority sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(15_32_64/0.94)_0%,rgb(15_32_64/0.82)_45%,rgb(15_32_64/0.35)_100%)]" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-mx-ink to-transparent" />
-      <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-12 pt-32 sm:px-8 lg:pb-16">
-        <div className="max-w-4xl motion-safe:animate-fade-up">
-          <Eyebrow light>Grupo empresarial · {holding.hq.city}, {holding.hq.region} · Colombia</Eyebrow>
-          <h1 className={`${display} mt-7 text-[3.3rem] font-bold uppercase leading-[0.92] tracking-[-0.005em] sm:text-7xl lg:text-[7rem]`}>
-            Construimos empresas que <span className="text-mx-bronze">transforman</span> vidas
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{holding.intro}</p>
-          <p className={`${display} mt-6 text-xl font-semibold uppercase tracking-[0.18em] text-white/70`}>{holding.tagline}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#empresas" className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-mx-red px-7 font-semibold text-white transition-colors hover:bg-[#c42a20]">
-              Conocer nuestras empresas <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
-            <a href="#contacto" className="inline-flex h-12 items-center rounded-[4px] border border-white/40 px-7 font-semibold transition-colors hover:border-white hover:bg-white/10">
-              Contacto
-            </a>
+      <div aria-hidden className="mx-lines absolute inset-0 -z-10" />
+      <div aria-hidden className="absolute -left-40 top-20 -z-10 h-[30rem] w-[30rem] rounded-full bg-mx-blue/20 blur-3xl" />
+      <div className="mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-36">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+          <div className="motion-safe:animate-fade-up">
+            <Eyebrow light>Grupo empresarial · {holding.hq.city}, {holding.hq.region} · Colombia</Eyebrow>
+            <h1 className={`${display} mt-6 text-[2.9rem] font-bold uppercase leading-[0.92] sm:text-7xl lg:text-[5.6rem]`}>
+              Construimos empresas que <span className="text-mx-bronze">transforman</span> vidas
+            </h1>
+          </div>
+          <div className="motion-safe:animate-fade-up lg:pb-3" style={{ animationDelay: "120ms" }}>
+            <p className="text-lg leading-relaxed text-white/80">{holding.intro}</p>
+            <p className={`${display} mt-4 text-lg font-semibold uppercase tracking-[0.18em] text-white/60`}>{holding.tagline}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#empresas" className="group inline-flex h-12 items-center gap-2 rounded-[4px] bg-mx-red px-6 font-semibold text-white transition-colors hover:bg-[#c42a20]">
+                Conocer nuestras empresas <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+              </a>
+              <a href="#contacto" className="inline-flex h-12 items-center rounded-[4px] border border-white/35 px-6 font-semibold transition-colors hover:border-white hover:bg-white/10">
+                Contacto
+              </a>
+            </div>
           </div>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[4px] bg-white/15 sm:grid-cols-2">
-          {companies.map((c) => (
-            <Link key={c.slug} href={c.href} className="group flex items-center justify-between gap-6 bg-mx-ink/80 px-6 py-5 backdrop-blur transition-colors hover:bg-mx-ink-2">
-              <span>
-                <span className="block text-xs font-bold uppercase tracking-[0.24em] text-white/55">{c.unit}</span>
-                <span className={`${display} mt-1 block text-2xl font-semibold`}>{c.shortName}</span>
-                <span className="block text-sm text-white/65">{c.lines.slice(0, 3).join(" · ")}</span>
-              </span>
-              <span aria-hidden className="text-2xl text-mx-bronze transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </Link>
-          ))}
+        <div className="mt-12 motion-safe:animate-fade-up lg:mt-16" style={{ animationDelay: "220ms" }}>
+          <HeroVideo src={holding.photos.video} poster={holding.photos.videoPoster} title="Video institucional de MAXAR Holding Group: MAXIFARMA y D&M" />
         </div>
       </div>
     </section>
@@ -139,82 +124,61 @@ function Group() {
   );
 }
 
-/* ───────── Nuestras empresas (protagonista) ───────── */
-function CompanyPanel({ c, index }: { c: Company; index: number }) {
-  const dark = c.logo.onDark;
-  return (
-    <Reveal delay={index * 120} className="h-full">
-      <article className={`group relative flex h-full flex-col overflow-hidden rounded-[4px] shadow-[0_30px_60px_-40px_rgb(15_32_64/0.6)] ${dark ? "on-dark text-white" : "text-[#182238]"}`} style={{ background: dark ? c.colors.primary : "#FFFFFF" }}>
-        <div className="relative aspect-[16/9] overflow-hidden">
-          {c.photo && <Image src={c.photo} alt={`Equipo y sede de ${c.shortName}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-          <div className={`absolute bottom-0 left-6 translate-y-1/2 rounded-[4px] p-4 shadow-lg sm:left-10 ${dark ? "" : "bg-white"}`} style={dark ? { background: c.colors.primary } : undefined}>
-            <Image src={c.logo.src} alt={c.legalName} width={c.logo.width} height={c.logo.height} unoptimized={c.logo.src.endsWith(".svg")} className={dark ? "h-14 w-auto sm:h-16" : "h-20 w-auto sm:h-24"} />
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col px-6 pb-8 pt-16 sm:px-10 sm:pb-10 sm:pt-20">
-          <p className={`text-xs font-bold uppercase tracking-[0.24em] ${dark ? "text-white/60" : "text-[#5b687d]"}`}>{c.unit}</p>
-          <h3 className={`${display} mt-2 text-3xl font-bold sm:text-4xl`}>{c.legalName}</h3>
-          <p className={`mt-2 text-lg italic ${dark ? "text-white/85" : "text-[#202656]"}`}>«{c.tagline}»</p>
-          <p className={`mt-5 leading-relaxed ${dark ? "text-white/75" : "text-[#5b687d]"}`}>{c.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {c.lines.map((l) => (
-              <li key={l} className={`rounded-[3px] px-2.5 py-1 text-sm font-semibold ${dark ? "bg-white/10 text-white" : "bg-[#eef2f7] text-[#202656]"}`}>
-                {l}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-10">
-            <Link href={c.href} className="inline-flex h-12 items-center gap-2 rounded-[4px] px-6 font-semibold transition-transform active:scale-[0.98]" style={{ background: dark ? c.colors.accent : c.colors.primary, color: dark ? c.colors.primary : "#fff" }}>
-              Conocer {c.shortName} <span aria-hidden>→</span>
-            </Link>
-            <a href={whatsappUrl(`Hola ${c.shortName}, los contacto desde el portal de MAXAR Holding Group.`, c.contact.whatsapp)} target="_blank" rel="noopener noreferrer" className={`inline-flex h-12 items-center gap-2 rounded-[4px] px-4 text-sm font-semibold ${dark ? "text-white/85 hover:bg-white/10" : "text-[#202656] hover:bg-[#eef2f7]"}`}>
-              <MessageCircle aria-hidden className="h-4 w-4" /> WhatsApp
-            </a>
-          </div>
-        </div>
-      </article>
-    </Reveal>
-  );
-}
-
+/* ───────── Nuestras empresas (selector interactivo con vista previa) ───────── */
 function Companies() {
   return (
-    <section id="empresas" aria-labelledby="empresas-t" className="scroll-mt-20 bg-mx-stone/70 py-24 lg:py-32">
+    <section id="empresas" aria-labelledby="empresas-t" className="scroll-mt-20 bg-mx-stone/70 py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <Eyebrow>Nuestras empresas</Eyebrow>
-            <H2 id="empresas-t" className="max-w-3xl">Compañías del grupo</H2>
+            <H2 id="empresas-t" className="max-w-3xl">Dos compañías, cada una con su identidad</H2>
           </Reveal>
-          <p className="max-w-md text-mx-muted">Cada empresa es respaldada por MAXAR Holding Group, la matriz del grupo, y conserva su propia identidad y especialidad.</p>
+          <p className="max-w-md text-mx-muted">Pase el cursor o toque cada empresa para ver una vista previa de su sitio. Cada una es respaldada por MAXAR Holding Group, la matriz del grupo.</p>
         </div>
-        <div className="mt-14 grid gap-8 lg:grid-cols-2">
-          {companies.map((c, i) => (
-            <CompanyPanel key={c.slug} c={c} index={i} />
+        <Reveal className="mt-12">
+          <CompanyShowcase companies={companies} previews={{ maxifarma: "/brands/maxar/previews/maxifarma.jpg", dym: "/brands/maxar/previews/dym.jpg" }} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── Nuestra gente ───────── */
+function People() {
+  const team = holding.photos.team;
+  return (
+    <section id="gente" aria-labelledby="gente-t" className="scroll-mt-20 bg-white py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <Reveal>
+            <Eyebrow>Nuestra gente</Eyebrow>
+            <H2 id="gente-t">Personas que transforman vidas</H2>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="text-lg leading-relaxed text-mx-muted">
+              Detrás de cada entrega hay un equipo de Neiva: gerencia, dirección técnica, farmacia, calidad, logística, finanzas, marketing y servicio,
+              trabajando con la misma cultura de excelencia y responsabilidad.
+            </p>
+          </Reveal>
+        </div>
+        <div className="mt-14 grid gap-3 sm:grid-cols-4 sm:grid-rows-2 lg:gap-4">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[6px] sm:col-span-2 sm:row-span-2 sm:aspect-auto">
+            <Image src={holding.photos.people} alt="Equipo de MAXAR Holding Group" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-1000 hover:scale-[1.03]" />
+          </Reveal>
+          {team.slice(0, 4).map((src, i) => (
+            <Reveal key={src} delay={i * 70} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
+              <Image src={src} alt="Colaborador del grupo en su puesto de trabajo" fill sizes="(min-width: 640px) 25vw, 100vw" className="object-cover object-[65%_center] transition-transform duration-1000 hover:scale-[1.05]" />
+            </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-20">
-          <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-mx-muted">Capacidades del grupo</h3>
-          <ul className="mt-6 divide-y divide-mx-ink/10 border-y border-mx-ink/10">
-            {capabilities.map((cap) => (
-              <li key={cap.label} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-lg font-semibold text-mx-ink">{cap.label}</span>
-                <span className="flex gap-2">
-                  {cap.by.map((s) => {
-                    const c = companies.find((x) => x.slug === s)!;
-                    return (
-                      <Link key={s} href={c.href} className="rounded-[3px] px-3 py-1 text-xs font-bold tracking-wide text-white transition-opacity hover:opacity-85" style={{ background: c.colors.primary }}>
-                        {c.shortName}
-                      </Link>
-                    );
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6 lg:mt-4 lg:gap-4">
+          {team.slice(4).map((src, i) => (
+            <Reveal as="li" key={src} delay={i * 50} className="relative aspect-square overflow-hidden rounded-[6px]">
+              <Image src={src} alt="Colaborador del grupo" fill sizes="(min-width: 640px) 16vw, 33vw" className="object-cover object-[65%_center] transition-transform duration-1000 hover:scale-[1.06]" />
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -279,28 +243,6 @@ function Values() {
           <p className="text-lg leading-relaxed text-mx-muted">{holding.social}</p>
         </Reveal>
       </div>
-    </section>
-  );
-}
-
-/* ───────── Equipo ───────── */
-function Team() {
-  return (
-    <section aria-labelledby="equipo-t" className="overflow-hidden bg-white py-24 lg:py-28">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-        <Reveal>
-          <Eyebrow>Nuestro equipo</Eyebrow>
-          <H2 id="equipo-t">17 personas que hacen posible el grupo</H2>
-        </Reveal>
-        <p className="max-w-md text-mx-muted">Gerencia, dirección técnica, farmacia, calidad, logística, finanzas, marketing y servicio al cliente trabajando en Neiva.</p>
-      </div>
-      <ul className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-        {holding.photos.team.map((src, i) => (
-          <li key={src} className="relative aspect-[3/4] w-56 shrink-0 snap-start overflow-hidden rounded-[4px] bg-mx-stone sm:w-64">
-            <Image src={src} alt={`Colaborador ${i + 1} del equipo del grupo`} fill sizes="256px" className="object-cover object-[60%_center] transition-transform duration-700 hover:scale-[1.04]" />
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -400,11 +342,11 @@ export default function MaxarHome() {
     <>
       <Hero />
       <Indicators />
-      <Group />
       <Companies />
+      <People />
+      <Group />
       <Purpose />
       <Values />
-      <Team />
       <History />
       <Contact />
     </>

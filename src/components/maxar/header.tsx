@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { label: "El grupo", href: "/#grupo" },
   { label: "Empresas", href: "/#empresas" },
-  { label: "Propósito", href: "/#proposito" },
+  { label: "Nuestra gente", href: "/#gente" },
   { label: "Valores", href: "/#valores" },
   { label: "Trayectoria", href: "/#trayectoria" },
   { label: "Contacto", href: "/#contacto" },

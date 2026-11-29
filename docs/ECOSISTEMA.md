@@ -16,7 +16,7 @@
 - **D&M:** «Brochure DyM FINAL 6.pdf» (vigencia ago. 2026). Logo, 9 logos de clientes y portafolio PDF extraídos del documento original, sin modificar.
 - **Logos de clientes:** se usan los 9 logotipos auténticos del brochure. Para *Hospital Local Municipal de Hobo*, *E.S.E. Nuestra Señora del Carmen* y *E.S.E. San Francisco de Asís* el brochure solo trae iniciales en un círculo (HH, NC, SF): se muestra el nombre, no ese monograma.
 - **Marcas y certificaciones** (EPA, FDA, OHSAS) con las aclaraciones textuales del brochure.
-- **MAXAR:** logotipo oficial, colores, tipografías, textos (propósito, valores, responsabilidad social, indicadores: 2 empresas · 2016 · 17 colaboradores · Neiva), correo, horario y fotografías del equipo tomados de `maxarholding.com` (29-nov-2026).
+- **MAXAR:** logotipo oficial, colores, tipografías, textos (propósito, valores, responsabilidad social, indicadores: 2 empresas · 2016 · cobertura nacional · Neiva), correo, horario y fotografías del equipo y video institucional tomados de `maxarholding.com` (29-nov-2026).
 
 ## Diferencias documentadas (brochure vs. alcance)
 - El brochure agrupa en «Líneas de productos» *Insumos y dispositivos médicos* como una sola línea (L1) y numera 4 líneas; sus páginas internas tratan insumos y dispositivos por separado. El sitio presenta **5 categorías** (alcance solicitado), con el contenido de cada página del brochure.
