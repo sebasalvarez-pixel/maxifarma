@@ -16,9 +16,14 @@ export default function NosotrosDym() {
   return (
     <>
       <DymPageHero kicker="Empresa huilense del sector salud" title="Quiénes somos" intro={dym.priority} />
-      <div className="relative h-64 sm:h-96 lg:h-[30rem]">
-        <Image src="/brands/maxar/fotos/equipo-dym.jpg" alt="Talento humano de D&M Dotaciones Médicas y Suministros" fill sizes="100vw" className="object-cover object-[center_40%]" />
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#1E9CD7_0_60%,#8FBE3F_60%_100%)]" />
+      {/* Foto completa en su proporción real (sin cortar cabezas), sobrepuesta al borde del encabezado. */}
+      <div className="bg-[linear-gradient(to_bottom,var(--color-dym-petrol)_0_35%,transparent_35%)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <figure className="relative aspect-[1920/948] overflow-hidden lg:aspect-[16/7] rounded-[3px] shadow-[0_30px_60px_-30px_rgb(12_59_84/0.55)]">
+            <Image src="/brands/maxar/fotos/equipo-dym.jpg" alt="Talento humano de D&M Dotaciones Médicas y Suministros" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover object-[center_30%]" />
+            <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#1E9CD7_0_60%,#8FBE3F_60%_100%)]" />
+          </figure>
+        </div>
       </div>
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:px-8">

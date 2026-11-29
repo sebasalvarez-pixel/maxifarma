@@ -114,7 +114,7 @@ function Group() {
           </dl>
         </Reveal>
         <Reveal delay={120} className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] bg-mx-ivory">
             <Image src={holding.photos.group} alt="Directivos y equipo de MAXAR Holding Group" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div aria-hidden className="absolute -bottom-4 -left-4 -z-10 h-full w-full rounded-[4px] border-2 border-mx-red/70" />
@@ -162,15 +162,20 @@ function People() {
             </p>
           </Reveal>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-3 lg:h-[32rem] lg:grid-cols-[1.7fr_1fr_1fr] lg:gap-4">
-          <Reveal className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-[6px] lg:col-span-1 lg:aspect-auto lg:h-full">
-            <Image src={holding.photos.general[0]} alt="Equipo de MAXAR Holding Group en la sede de Neiva" fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover transition-transform duration-1000 hover:scale-[1.03]" />
+        {/* Cada foto conserva su proporción real: la grupal completa (3:2) y los retratos sin recortes forzados. */}
+        <div className="mt-14 grid gap-3 sm:gap-4 lg:grid-cols-[2fr_1fr]">
+          <Reveal className="group relative aspect-[3/2] overflow-hidden rounded-[6px] bg-mx-ivory">
+            <Image src={holding.photos.general[0]} alt="Equipo de MAXAR Holding Group en la sede de Neiva" fill sizes="(min-width: 1280px) 820px, (min-width: 1024px) 64vw, 100vw" className="object-cover transition-transform duration-1000 group-hover:scale-[1.02]" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-mx-ink/70 to-transparent" />
+            <p className="absolute bottom-4 left-5 text-sm font-semibold text-white sm:bottom-5 sm:left-6">Nuestro equipo · Neiva, Huila</p>
           </Reveal>
-          {team.map((src, i) => (
-            <Reveal key={src} delay={80 + i * 80} className="relative aspect-[4/5] overflow-hidden rounded-[6px] lg:aspect-auto lg:h-full">
-              <Image src={src} alt="Integrante del equipo directivo del grupo" fill sizes="(min-width: 1024px) 27vw, 50vw" className="object-cover object-[62%_center] transition-transform duration-1000 hover:scale-[1.05]" />
-            </Reveal>
-          ))}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-1 lg:grid-rows-2">
+            {team.map((src, i) => (
+              <Reveal key={src} delay={80 + i * 80} className="group relative aspect-[4/3] overflow-hidden rounded-[6px] bg-mx-ivory lg:aspect-auto">
+                <Image src={src} alt="Integrante del equipo directivo del grupo" fill sizes="(min-width: 1280px) 400px, (min-width: 1024px) 32vw, 50vw" className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
