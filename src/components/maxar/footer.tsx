@@ -3,11 +3,12 @@ import { companies, holding } from "@/config/group";
 import { formatPhone } from "@/config/site";
 import { mailtoUrl, telUrl } from "@/lib/links";
 import { MaxarWordmark } from "./wordmark";
+import { TextSizeControl } from "@/components/ecosystem/text-size";
 
 export function MaxarFooter() {
   return (
     <footer className="on-dark bg-mx-ink text-mx-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-5 pb-28 pt-16 sm:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <MaxarWordmark className="h-11" />
@@ -41,8 +42,16 @@ export function MaxarFooter() {
           </div>
         </div>
         <div className="mt-16 flex flex-col gap-4 border-t border-mx-ivory/10 pt-8 text-xs text-mx-ivory/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {holding.name}. {holding.hq.city}, {holding.hq.region}, {holding.hq.country}.</p>
-          <Link href="/tratamiento-de-datos" className="hover:text-mx-ivory">Política de tratamiento de datos</Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p>© 2026 {holding.name}. {holding.hq.city}, {holding.hq.region}, {holding.hq.country}.</p>
+            <TextSizeControl tone="dark" className="text-mx-ivory/70" />
+          </div>
+          <span className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/noticias" className="hover:text-white">Noticias</Link>
+            <Link href="/pqrs" className="hover:text-white">PQRS</Link>
+            <Link href="/linea-etica" className="hover:text-white">Línea ética</Link>
+            <Link href="/tratamiento-de-datos" className="hover:text-white">Política de tratamiento de datos</Link>
+          </span>
         </div>
       </div>
     </footer>

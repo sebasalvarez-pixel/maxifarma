@@ -20,6 +20,13 @@ export interface CompanyContact {
   address: { street: string; neighborhood: string; city: string; region: string };
 }
 
+export interface WhatsappService {
+  label: string;
+  message: string;
+  /** 57 + 10 dígitos. PENDIENTE: confirmar la línea de cada servicio (hoy usan la línea general). */
+  number: string;
+}
+
 export interface Company {
   slug: CompanySlug;
   href: `/${string}`;
@@ -34,6 +41,8 @@ export interface Company {
   /** Logo original. `onDark` indica que el archivo es para fondos oscuros. */
   logo: { src: string; width: number; height: number; onDark: boolean };
   colors: { primary: string; secondary: string; accent: string; surface: string };
+  /** Líneas de WhatsApp por servicio (menú del botón flotante). */
+  whatsappServices: WhatsappService[];
   /** Fotografía real (tomada de maxarholding.com). */
   photo: string | null;
 }
@@ -110,6 +119,12 @@ export const companies: Company[] = [
     logo: { src: "/branding/maxifarma-logo.svg", width: 166, height: 158, onDark: false },
     colors: { primary: "#202656", secondary: "#172040", accent: "#F04F52", surface: "#F5F8FB" },
     photo: "/brands/maxar/fotos/sede-maxifarma.jpg",
+    whatsappServices: [
+      { label: "Información general", message: "Hola MAXIFARMA, quisiera recibir información.", number: "573053979307" },
+      { label: "Cotización institucional", message: "Hola MAXIFARMA, quisiera solicitar una cotización institucional.", number: "573053979307" },
+      { label: "Dispensación y entregas", message: "Hola MAXIFARMA, tengo una consulta sobre dispensación o entregas.", number: "573053979307" },
+      { label: "Posventa", message: "Hola MAXIFARMA, tengo una consulta de posventa.", number: "573053979307" },
+    ],
   },
   {
     slug: "dym",
@@ -131,9 +146,26 @@ export const companies: Company[] = [
     logo: { src: "/brands/dym/logo-blanco.png", width: 640, height: 240, onDark: true },
     colors: { primary: "#0C3B54", secondary: "#1E9CD7", accent: "#8FBE3F", surface: "#F3F7F9" },
     photo: "/brands/maxar/fotos/equipo-dym.jpg",
+    whatsappServices: [
+      { label: "Solicitar cotización", message: "Hola D&M, quisiera solicitar una cotización.", number: "573052251305" },
+      { label: "Portafolio y disponibilidad", message: "Hola D&M, quisiera información sobre su portafolio y disponibilidad.", number: "573052251305" },
+      { label: "Posventa", message: "Hola D&M, tengo una consulta de posventa.", number: "573052251305" },
+    ],
   },
 ];
 
 export const companyBySlug = (slug: CompanySlug) => companies.find((c) => c.slug === slug)!;
 export const companyAddress = (c: Company) =>
   `${c.contact.address.street}, ${c.contact.address.neighborhood}, ${c.contact.address.city}, ${c.contact.address.region}, Colombia`;
+
+/**
+ * Entidad de inspección, vigilancia y control del sector salud (dato público
+ * de la Superintendencia Nacional de Salud; verificar vigencia periódicamente).
+ */
+export const supervision = {
+  entity: "Superintendencia Nacional de Salud",
+  url: "https://www.supersalud.gov.co",
+  phone: "+57 601 744 2000",
+  email: "correointernosns@supersalud.gov.co",
+  regional: { entity: "Secretaría de Salud Departamental del Huila", url: "https://www.huila.gov.co" },
+};

@@ -8,6 +8,7 @@ import { mailtoUrl, telUrl, whatsappUrl, mapsLinkUrl } from "@/lib/links";
 import { Logo } from "@/components/brand/logo";
 import { PulseLine } from "@/components/brand/pulse-line";
 import { Container } from "@/components/ui/layout";
+import { SupervisionBlock } from "@/components/ecosystem/supervision";
 
 function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
@@ -33,7 +34,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   return (
     <footer className="on-dark relative overflow-hidden bg-navy-deep text-white">
       <PulseLine animated={false} className="pointer-events-none absolute -top-2 left-0 h-24 text-white/[0.06]" />
-      <Container className="relative py-16 lg:py-20">
+      <Container className="relative pb-28 pt-16 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             {/* El logo original es azul: se presenta sobre placa blanca, sin recolorear. */}
@@ -102,7 +103,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </ul>
         )}
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <div className="mt-14">
+          <SupervisionBlock brand="maxifarma" />
+        </div>
+        <div className="mt-8 border-t border-white/10 pt-8">
           <p className="max-w-4xl text-xs leading-relaxed text-white/55">
             La información de este sitio es institucional y no constituye recomendación médica, ni promoción de medicamentos de venta bajo
             fórmula médica. La indicación y prescripción corresponden exclusivamente al profesional de la salud.

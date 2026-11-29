@@ -42,12 +42,6 @@ const docs: Record<string, { sections: { h: string; p: string }[] }> = {
       { h: "Servicios de terceros", p: "El mapa de la página de contacto es provisto por Google Maps y puede establecer sus propias cookies al cargarse." },
     ],
   },
-  pqr: {
-    sections: [
-      { h: "Peticiones, quejas y reclamos", p: `Puede radicar su PQR a través del formulario de contacto o al correo ${site.contact.emails[0].address}.` },
-      { h: "Tiempos de respuesta", p: "Los plazos de respuesta serán definidos por MAXIFARMA conforme a la normativa aplicable." },
-    ],
-  },
 };
 
 const titleOf = (slug: string) => legalNav.find((l) => l.href === `/maxifarma/legal/${slug}`)?.label;

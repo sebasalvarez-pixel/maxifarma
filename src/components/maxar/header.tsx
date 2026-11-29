@@ -1,22 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { companies } from "@/config/group";
 import { MaxarWordmark } from "./wordmark";
 import { cn } from "@/lib/utils";
+import { TextSizeControl } from "@/components/ecosystem/text-size";
 
 const nav = [
   { label: "El grupo", href: "/#grupo" },
   { label: "Empresas", href: "/#empresas" },
   { label: "Nuestra gente", href: "/#gente" },
   { label: "Valores", href: "/#valores" },
-  { label: "Trayectoria", href: "/#trayectoria" },
+  { label: "Noticias", href: "/noticias" },
   { label: "Contacto", href: "/#contacto" },
 ];
 
-export function MaxarHeader() {
+function MaxarHeaderView({ solid }: { solid: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -40,7 +42,7 @@ export function MaxarHeader() {
   }, [open]);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", scrolled || open ? "bg-mx-ink/95 shadow-[0_1px_0_rgb(246_243_238/0.08)] backdrop-blur" : "bg-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", scrolled || open || solid ? "bg-mx-ink/95 shadow-[0_1px_0_rgb(246_243_238/0.08)] backdrop-blur" : "bg-transparent")}>
       <div className="on-dark mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="MAXAR Holding Group — Inicio" className="text-[0.95rem]">
           <MaxarWordmark priority className="h-8 sm:h-9" />
@@ -58,6 +60,7 @@ export function MaxarHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <TextSizeControl tone="dark" className="hidden text-white/80 xl:inline-flex" />
           <details className="group relative hidden sm:block">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-mx-ivory/25 px-4 text-sm font-semibold text-mx-ivory transition-colors hover:border-mx-bronze [&::-webkit-details-marker]:hidden">
               Ir a una empresa
@@ -97,6 +100,10 @@ export function MaxarHeader() {
             </li>
           ))}
         </ul>
+        <div className="mt-6 flex items-center justify-between text-white/80">
+          <span className="text-sm">Tamaño del texto</span>
+          <TextSizeControl tone="dark" />
+        </div>
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-mx-bronze">Empresas del grupo</p>
         <ul className="mt-3 space-y-2">
           {companies.map((c) => (
@@ -109,5 +116,18 @@ export function MaxarHeader() {
         </ul>
       </div>
     </header>
+  );
+}
+
+function WithPath() {
+  // Fuera del inicio la cabecera es sólida (las páginas internas tienen fondo claro).
+  return <MaxarHeaderView solid={usePathname() !== "/"} />;
+}
+
+export function MaxarHeader() {
+  return (
+    <Suspense fallback={<MaxarHeaderView solid />}>
+      <WithPath />
+    </Suspense>
   );
 }

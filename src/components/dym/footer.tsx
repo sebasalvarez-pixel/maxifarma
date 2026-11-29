@@ -4,12 +4,13 @@ import { companyAddress, companyBySlug } from "@/config/group";
 import { formatPhone } from "@/config/site";
 import { dym, dymNav } from "@/config/dym";
 import { mailtoUrl, mapsLinkUrl, telUrl } from "@/lib/links";
+import { SupervisionBlock } from "@/components/ecosystem/supervision";
 
 export function DymFooter() {
   const c = companyBySlug("dym");
   return (
     <footer className="on-dark relative overflow-hidden bg-dym-petrol-3 text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <Image src={c.logo.src} alt="D&M Dotaciones Médicas y Suministros S.A.S." width={640} height={240} className="h-14 w-auto" />
@@ -40,9 +41,12 @@ export function DymFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14">
+          <SupervisionBlock brand="dym" />
+        </div>
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {c.legalName}. Empresa de{" "}
+            © 2026 {c.legalName.replace(/\.$/, "")}. Empresa de{" "}
             <Link href="/" className="font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline">MAXAR Holding Group</Link>.
           </p>
           <Link href="/dym/tratamiento-de-datos" className="hover:text-white">Política de tratamiento de datos</Link>

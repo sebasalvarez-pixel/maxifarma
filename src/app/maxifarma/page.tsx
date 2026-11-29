@@ -317,7 +317,7 @@ function About() {
 
 /* ───────────── 8. Recursos + video + catálogo PDF ───────────── */
 async function Resources() {
-  const [posts, { assets }] = await Promise.all([getPublishedPosts(), getSiteSettings()]);
+  const [posts, { assets }] = await Promise.all([getPublishedPosts(["maxifarma"]), getSiteSettings()]);
   const latest = posts.slice(0, 2);
   return (
     <Section labelledBy="res-title">

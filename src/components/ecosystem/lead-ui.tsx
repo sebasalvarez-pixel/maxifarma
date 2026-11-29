@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 import type { LeadState } from "@/server/leads/actions";
 import { cn } from "@/lib/utils";
@@ -55,9 +55,15 @@ export function LeadField({
 
 /** Resultado honesto: guardado real, o mensaje listo para enviar si no hay backend. */
 export function LeadResult({ state, sentTitle, sentText }: { state: LeadState; sentTitle: string; sentText: string }) {
+  // Lleva la confirmación a la vista y le da el foco (lectores de pantalla y cabeceras fijas).
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [state.status]);
   if (state.status === "sent")
     return (
-      <div role="status" tabIndex={-1} className="rounded-lg border border-[#bfe2d7] bg-[#f0f9f6] p-8 text-center text-[#1C2B35]">
+      <div ref={ref} role="status" tabIndex={-1} className="scroll-mt-28 rounded-lg border border-[#bfe2d7] outline-none bg-[#f0f9f6] p-8 text-center text-[#1C2B35]">
         <CheckCircle2 aria-hidden className="mx-auto h-11 w-11 text-[#187d65]" />
         <h3 className="mt-4 text-xl font-bold">{sentTitle}</h3>
         <p className="mt-2 opacity-80">{sentText}</p>
@@ -68,7 +74,7 @@ export function LeadResult({ state, sentTitle, sentText }: { state: LeadState; s
     );
   if (state.status === "fallback")
     return (
-      <div role="status" tabIndex={-1} className="rounded-lg border border-black/10 bg-[#f4f6f8] p-8 text-[#1C2B35]">
+      <div ref={ref} role="status" tabIndex={-1} className="scroll-mt-28 rounded-lg border border-black/10 outline-none bg-[#f4f6f8] p-8 text-[#1C2B35]">
         <h3 className="text-xl font-bold">Su solicitud está lista para enviar</h3>
         <p className="mt-2 opacity-80">
           El envío automático desde el sitio aún no está habilitado. Su mensaje ya está redactado: elija cómo enviarlo y llegará directamente a la empresa.

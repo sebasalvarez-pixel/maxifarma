@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const dateFmt = new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeZone: "America/Bogota" });
 
 export default async function RecursosPage() {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts(["maxifarma"]);
   return (
     <>
       <PageHero

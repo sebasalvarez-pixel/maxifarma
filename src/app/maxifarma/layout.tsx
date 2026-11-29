@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/header";
 import { GroupBar } from "@/components/ecosystem/group-bar";
+import { companyBySlug } from "@/config/group";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -38,7 +39,7 @@ export default async function PublicLayout({ children }: { children: React.React
         {children}
       </main>
       <Footer settings={settings} />
-      <WhatsAppFab number={c.whatsapp} />
+      <WhatsAppFab title="MAXIFARMA · ¿En qué podemos ayudarle?" services={companyBySlug("maxifarma").whatsappServices} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

@@ -17,7 +17,8 @@ insert into public.permissions (key, description) values
   ('pagos.ver', 'Consultar pagos y conciliaciones'),
   ('reportes.ver', 'Consultar reportes y analítica'),
   ('marketing.campanas', 'Gestionar campañas y cupones'),
-  ('recetas.ver', 'Acceder a fórmulas médicas (datos sensibles)')
+  ('recetas.ver', 'Acceder a fórmulas médicas (datos sensibles)'),
+  ('etica.gestionar', 'Atender reportes confidenciales de la línea ética')
 on conflict (key) do update set description = excluded.description;
 
 delete from public.role_permissions;
@@ -40,6 +41,7 @@ insert into public.role_permissions (role, permission) values
   ('superadmin', 'reportes.ver'),
   ('superadmin', 'marketing.campanas'),
   ('superadmin', 'recetas.ver'),
+  ('superadmin', 'etica.gestionar'),
   ('administrador', 'panel.acceder'),
   ('administrador', 'usuarios.ver'),
   ('administrador', 'configuracion.gestionar'),
@@ -55,6 +57,7 @@ insert into public.role_permissions (role, permission) values
   ('administrador', 'pagos.ver'),
   ('administrador', 'reportes.ver'),
   ('administrador', 'marketing.campanas'),
+  ('administrador', 'etica.gestionar'),
   ('regente_farmaceutico', 'panel.acceder'),
   ('regente_farmaceutico', 'productos.gestionar'),
   ('regente_farmaceutico', 'productos.aprobar_sanitario'),

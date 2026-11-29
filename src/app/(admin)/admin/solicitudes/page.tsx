@@ -3,7 +3,7 @@ import { Download, Mail, Phone } from "lucide-react";
 import { requireStaff } from "@/server/auth/session";
 import { listContactRequests } from "@/server/admin/queries";
 import { updateContactRequest } from "@/server/admin/actions";
-import { REQUEST_TYPES, type RequestType } from "@/server/contact/schema";
+import { REQUEST_TYPES } from "@/server/contact/schema";
 import { AdminPageHeader, EmptyState, FilterTabs, StatusBadge, fmtDate } from "@/components/admin/ui";
 import { ActionForm } from "@/components/admin/action-form";
 import { inputCls } from "@/components/ui/form";
@@ -19,19 +19,26 @@ const BRANDS = [
   { value: "dym", label: "D&M", color: "#0C3B54" },
   { value: "maxar", label: "MAXAR", color: "#0E1726" },
 ] as const;
+/** Etiquetas de todos los tipos que llegan a contact_requests (incluye PQRS y línea ética). */
+const TYPE_LABELS: Record<string, string> = { ...REQUEST_TYPES, pqrs: "PQRS", etica: "Línea ética (confidencial)" };
+const TYPES = [
+  { value: "pqrs", label: "PQRS" },
+  { value: "etica", label: "Línea ética" },
+] as const;
 
 export default async function SolicitudesPage({ searchParams }: PageProps<"/admin/solicitudes">) {
   const user = await requireStaff("solicitudes.gestionar");
   const sp = await searchParams;
   const status = STATES.find((s) => s === sp.estado);
   const brand = BRANDS.find((b) => b.value === sp.empresa)?.value;
-  const rows = await listContactRequests(user, status, brand);
+  const type = TYPES.find((t) => t.value === sp.tipo)?.value;
+  const rows = await listContactRequests(user, status, brand, type);
 
   return (
     <>
       <AdminPageHeader
         title="Solicitudes"
-        description="Mensajes de contacto, cotizaciones y registros recibidos desde el sitio."
+        description="Contacto, cotizaciones, registros, PQRS y reportes de la línea ética recibidos desde los sitios del grupo."
         actions={
           <ButtonLink href={`/admin/exportar/solicitudes${status ? `?estado=${status}` : ""}`} variant="secondary" size="sm">
             <Download aria-hidden className="h-4 w-4" /> Exportar CSV
@@ -42,11 +49,23 @@ export default async function SolicitudesPage({ searchParams }: PageProps<"/admi
         {[{ value: undefined, label: "Todas las empresas" }, ...BRANDS].map((b) => (
           <a
             key={b.label}
-            href={`/admin/solicitudes?${new URLSearchParams({ ...(status ? { estado: status } : {}), ...(b.value ? { empresa: b.value } : {}) })}`}
+            href={`/admin/solicitudes?${new URLSearchParams({ ...(status ? { estado: status } : {}), ...(b.value ? { empresa: b.value } : {}), ...(type ? { tipo: type } : {}) })}`}
             aria-current={brand === b.value ? "page" : undefined}
             className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold text-navy aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white"
           >
             {b.label}
+          </a>
+        ))}
+      </nav>
+      <nav aria-label="Filtrar por tipo" className="mb-3 flex flex-wrap gap-2">
+        {[{ value: undefined, label: "Todos los tipos" }, ...TYPES].map((t) => (
+          <a
+            key={t.label}
+            href={`/admin/solicitudes?${new URLSearchParams({ ...(status ? { estado: status } : {}), ...(brand ? { empresa: brand } : {}), ...(t.value ? { tipo: t.value } : {}) })}`}
+            aria-current={type === t.value ? "page" : undefined}
+            className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-semibold text-navy aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white"
+          >
+            {t.label}
           </a>
         ))}
       </nav>
@@ -68,7 +87,7 @@ export default async function SolicitudesPage({ searchParams }: PageProps<"/admi
                     {BRANDS.find((b) => b.value === r.brand)?.label}
                   </span>
                   <span className="font-semibold text-ink">{r.organization || r.name}</span>
-                  <span className="text-sm text-muted">{REQUEST_TYPES[r.type as RequestType] ?? r.type}</span>
+                  <span className="text-sm text-muted">{TYPE_LABELS[r.type] ?? r.type}</span>
                   <span className="ml-auto text-sm text-muted">{fmtDate(r.created_at)}</span>
                 </summary>
                 <div className="grid gap-6 border-t border-line px-5 py-5 lg:grid-cols-[1fr_20rem]">

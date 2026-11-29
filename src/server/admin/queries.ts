@@ -19,7 +19,7 @@ export interface BannerRow {
   starts_at: string | null; ends_at: string | null; status: string; updated_at: string;
 }
 export interface PostRow {
-  id: string; slug: string; title: string; excerpt: string; body: string; category: string; status: string; seo_title: string | null;
+  id: string; brand: string; slug: string; title: string; excerpt: string; body: string; category: string; status: string; seo_title: string | null;
   seo_description: string | null; published_at: string | null; updated_at: string; author_name: string | null; reviewer_name: string | null;
 }
 export interface AuditRow { id: number; at: string; actor_name: string | null; action: string; entity: string; entity_id: string | null; before: unknown; after: unknown }
@@ -40,13 +40,13 @@ export const dashboardCounts = (u: SessionUser) =>
     return r;
   });
 
-export const listContactRequests = (u: SessionUser, status?: string, brand?: string) =>
+export const listContactRequests = (u: SessionUser, status?: string, brand?: string, type?: string) =>
   withUser(u, (tx) =>
     tx.query<ContactRequestRow>(
       `select c.*, p.full_name as assigned_name from public.contact_requests c
        left join public.profiles p on p.id = c.assigned_to
-       where ($1::text is null or c.status = $1) and ($2::text is null or c.brand = $2) order by c.created_at desc limit 200`,
-      [status ?? null, brand ?? null],
+       where ($1::text is null or c.status = $1) and ($2::text is null or c.brand = $2) and ($3::text is null or c.type = $3) order by c.created_at desc limit 200`,
+      [status ?? null, brand ?? null, type ?? null],
     ),
   );
 

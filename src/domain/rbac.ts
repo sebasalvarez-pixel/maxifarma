@@ -53,6 +53,7 @@ export const PERMISSIONS = {
   "reportes.ver": "Consultar reportes y analítica",
   "marketing.campanas": "Gestionar campañas y cupones",
   "recetas.ver": "Acceder a fórmulas médicas (datos sensibles)",
+  "etica.gestionar": "Atender reportes confidenciales de la línea ética",
 } as const;
 export type Permission = keyof typeof PERMISSIONS;
 const ALL = Object.keys(PERMISSIONS) as Permission[];

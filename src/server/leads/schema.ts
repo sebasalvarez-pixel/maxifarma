@@ -68,3 +68,51 @@ export function composeQuote(q: DymQuote) {
 
 /** Fecha de hoy en Colombia (AAAA-MM-DD). */
 export const todayBogota = (d = new Date()) => d.toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
+
+export const PQRS_TYPES = {
+  peticion: "Petición",
+  queja: "Queja",
+  reclamo: "Reclamo",
+  sugerencia: "Sugerencia",
+  felicitacion: "Felicitación",
+} as const;
+export type PqrsType = keyof typeof PQRS_TYPES;
+
+export const ETHICS_CATEGORIES = {
+  conflicto: "Conflicto de interés",
+  fraude: "Fraude o corrupción",
+  acoso: "Acoso o maltrato laboral",
+  normativa: "Incumplimiento de normas o políticas",
+  otro: "Otro",
+} as const;
+export type EthicsCategory = keyof typeof ETHICS_CATEGORIES;
+
+const brand = z.enum(["maxar", "maxifarma", "dym"], { error: "Seleccione la empresa." });
+
+export const pqrsSchema = z.object({
+  kind: z.enum(Object.keys(PQRS_TYPES) as [PqrsType, ...PqrsType[]], { error: "Seleccione el tipo." }),
+  brand,
+  name: z.string().trim().min(3, "Ingrese su nombre completo.").max(120),
+  email,
+  phone: phone.or(z.literal("")),
+  message: z.string().trim().min(10, "Describa su solicitud (mínimo 10 caracteres).").max(3000),
+  consent,
+});
+
+/** Reporte ético: anónimo por defecto; si se identifica, nombre y correo son obligatorios. */
+export const ethicsSchema = z
+  .object({
+    brand,
+    category: z.enum(Object.keys(ETHICS_CATEGORIES) as [EthicsCategory, ...EthicsCategory[]], { error: "Seleccione la categoría." }),
+    message: z.string().trim().min(20, "Describa los hechos (mínimo 20 caracteres).").max(4000),
+    anonymous: z.boolean(),
+    name: z.string().trim().max(120),
+    email: z.string().trim().toLowerCase().max(160),
+    consent: z.string(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.anonymous) return;
+    if (v.name.length < 3) ctx.addIssue({ code: "custom", path: ["name"], message: "Ingrese su nombre o marque «Reportar de forma anónima»." });
+    if (!z.email().safeParse(v.email).success) ctx.addIssue({ code: "custom", path: ["email"], message: "Ingrese un correo válido." });
+    if (v.consent !== "on") ctx.addIssue({ code: "custom", path: ["consent"], message: "Debe autorizar el tratamiento de sus datos." });
+  });

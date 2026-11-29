@@ -207,7 +207,8 @@ const postSchema = z.object({
   slug: z.string().trim().toLowerCase().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Solo minúsculas, números y guiones.").max(120),
   excerpt: z.string().trim().max(300),
   body: z.string().max(50000),
-  category: z.enum(["noticias", "innovacion", "tecnologia", "compania", "educacion"]),
+  brand: z.enum(["maxar", "maxifarma", "dym"]),
+  category: z.enum(["noticias", "innovacion", "tecnologia", "compania", "educacion", "responsabilidad_social"]),
   status: z.enum(["borrador", "en_revision", "publicado", "archivado"]),
   seo_title: z.string().trim().max(70),
   seo_description: z.string().trim().max(170),
@@ -216,24 +217,24 @@ const postSchema = z.object({
 export async function savePost(_: FormState, fd: FormData): Promise<FormState> {
   const user = await requireStaff("contenidos.gestionar");
   const id = str(fd, "id");
-  const raw = Object.fromEntries(["title", "slug", "excerpt", "category", "status", "seo_title", "seo_description"].map((k) => [k, str(fd, k)]));
+  const raw = Object.fromEntries(["title", "slug", "excerpt", "brand", "category", "status", "seo_title", "seo_description"].map((k) => [k, str(fd, k)]));
   const p = postSchema.safeParse({ ...raw, body: String(fd.get("body") ?? "") });
   if (!p.success) return fail("Revise los campos señalados.", zfields(p.error));
   const d = p.data;
   if (d.status === "publicado" && !user.permissions.has("contenidos.publicar")) {
     return fail("Su rol no puede publicar. Seleccione «En revisión» para que un perfil autorizado lo apruebe.", { status: "Requiere aprobación." });
   }
-  const vals = [d.title, d.slug, d.excerpt, d.body, d.category, d.status, opt(d.seo_title), opt(d.seo_description)];
+  const vals = [d.title, d.slug, d.excerpt, d.body, d.category, d.status, opt(d.seo_title), opt(d.seo_description), d.brand];
   try {
     await withUser(user, (tx) =>
       id
         ? tx.query(
-            `update public.blog_posts set title=$2, slug=$3, excerpt=$4, body=$5, category=$6, status=$7, seo_title=$8, seo_description=$9 where id = $1`,
+            `update public.blog_posts set title=$2, slug=$3, excerpt=$4, body=$5, category=$6, status=$7, seo_title=$8, seo_description=$9, brand=$10 where id = $1`,
             [id, ...vals],
           )
         : tx.query(
-            `insert into public.blog_posts (title, slug, excerpt, body, category, status, seo_title, seo_description, author_id)
-             values ($1,$2,$3,$4,$5,$6,$7,$8, auth.uid())`,
+            `insert into public.blog_posts (title, slug, excerpt, body, category, status, seo_title, seo_description, brand, author_id)
+             values ($1,$2,$3,$4,$5,$6,$7,$8,$9, auth.uid())`,
             vals,
           ),
     );

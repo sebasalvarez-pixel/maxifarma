@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { MaxarHeader } from "@/components/maxar/header";
 import { MaxarFooter } from "@/components/maxar/footer";
+import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { JsonLd } from "@/components/seo/json-ld";
 import { companies, holding } from "@/config/group";
 
@@ -22,6 +23,10 @@ export default function MaxarLayout({ children }: { children: React.ReactNode })
       <MaxarHeader />
       <main id="contenido">{children}</main>
       <MaxarFooter />
+      <WhatsAppFab
+        title="¿Con qué empresa desea hablar?"
+        services={companies.map((c) => ({ label: c.shortName, hint: c.lines.slice(0, 3).join(" · "), message: `Hola ${c.shortName}, los contacto desde el portal de MAXAR Holding Group.`, number: c.contact.whatsapp }))}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

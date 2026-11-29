@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
 import { holding } from "@/config/group";
+import { textSizeBootScript } from "@/components/ecosystem/text-size";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -41,6 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Quita .no-js antes del primer pintado para que [data-reveal] funcione solo con JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }} />
+        {/* Aplica el tamaño de texto elegido por el visitante antes del primer pintado. */}
+        <script dangerouslySetInnerHTML={{ __html: textSizeBootScript }} />
       </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

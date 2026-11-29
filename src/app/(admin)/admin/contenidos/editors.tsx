@@ -102,6 +102,15 @@ export function PostEditor({ post, canPublish }: { post?: PostRow | null; canPub
                 </select>
               )}
             </FormField>
+            <FormField name="brand" label="Se publica en" error={e.brand} hint="MAXIFARMA: centro de recursos. Grupo y D&M: noticias del portal MAXAR.">
+              {(a) => (
+                <select {...a} defaultValue={post?.brand ?? "maxifarma"} className={inputCls}>
+                  <option value="maxar">MAXAR Holding Group (noticias del grupo)</option>
+                  <option value="maxifarma">MAXIFARMA (recursos)</option>
+                  <option value="dym">D&amp;M (noticias del grupo)</option>
+                </select>
+              )}
+            </FormField>
             <FormField name="category" label="Categoría" error={e.category}>
               {(a) => (
                 <select {...a} defaultValue={post?.category ?? "noticias"} className={inputCls}>
@@ -110,6 +119,7 @@ export function PostEditor({ post, canPublish }: { post?: PostRow | null; canPub
                   <option value="tecnologia">Tecnología de la salud</option>
                   <option value="compania">Actualizaciones de la compañía</option>
                   <option value="educacion">Contenido educativo</option>
+                  <option value="responsabilidad_social">Responsabilidad social</option>
                 </select>
               )}
             </FormField>

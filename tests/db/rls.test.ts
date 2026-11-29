@@ -84,6 +84,14 @@ describe("contenidos", () => {
     const pub = await as<{ slug: string }>(db, null, "select slug from public.blog_posts");
     expect(pub.map((p) => p.slug)).not.toContain("borrador-x");
   });
+  it("noticias del grupo por marca y categoría de responsabilidad social", async () => {
+    await as(db, U.regente, "insert into public.blog_posts (slug, title, brand, category, status) values ('rs-1', 'Jornada social', 'maxar', 'responsabilidad_social', 'publicado')");
+    const pub = await as<{ brand: string; category: string }>(db, null, "select brand, category from public.blog_posts where slug = 'rs-1'");
+    expect(pub).toEqual([{ brand: "maxar", category: "responsabilidad_social" }]);
+    const old = await as<{ brand: string }>(db, null, "select brand from public.blog_posts where slug = 'nota-1'");
+    expect(old[0].brand).toBe("maxifarma");
+    await expect(as(db, U.regente, "insert into public.blog_posts (slug, title, brand) values ('x-1', 'Marca inválida', 'otra')")).rejects.toThrow();
+  });
 });
 
 describe("organizaciones", () => {
@@ -112,5 +120,19 @@ describe("configuración", () => {
     await as(db, U.marketing, "update public.settings set value = '{}' where key = 'site.contact'");
     const c = await db.query<{ value: { phones: string[] } }>("select value from public.settings where key = 'site.contact'");
     expect(c.rows[0].value.phones).toHaveLength(2); // marketing no tiene configuracion.gestionar
+  });
+});
+
+describe("PQRS y línea ética", () => {
+  it("un anónimo radica un reporte ético; comercial no lo ve, superadmin sí", async () => {
+    await as(db, null, "insert into public.contact_requests (brand, type, name, email, message) values ('maxar','etica','Reporte anónimo','','Descripción del hecho reportado')");
+    await as(db, null, "insert into public.contact_requests (brand, type, name, email, message) values ('dym','pqrs','Ana Pérez','a@x.co','Petición de información del pedido')");
+    const com = await as<{ type: string }>(db, U.comercial, "select type from public.contact_requests");
+    expect(com.map((r) => r.type)).toContain("pqrs");
+    expect(com.map((r) => r.type)).not.toContain("etica");
+    const sup = await as<{ type: string }>(db, U.superadmin, "select type from public.contact_requests where type = 'etica'");
+    expect(sup).toHaveLength(1);
+    const notif = await as<{ title: string; body: string | null }>(db, U.superadmin, "select title, body from public.notifications where title like '%ética%'");
+    expect(notif[0]).toMatchObject({ title: "Nuevo reporte en la línea ética", body: null });
   });
 });

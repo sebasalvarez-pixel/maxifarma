@@ -32,7 +32,7 @@ export default function DymLayout({ children }: { children: React.ReactNode }) {
       <DymHeader />
       <main id="contenido">{children}</main>
       <DymFooter />
-      <WhatsAppFab number={c.contact.whatsapp} message="Hola D&M, quisiera información sobre su portafolio." />
+      <WhatsAppFab title="D&M · ¿En qué podemos ayudarle?" services={c.whatsappServices} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

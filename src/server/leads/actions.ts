@@ -6,7 +6,7 @@ import { mailtoUrl, whatsappUrl } from "@/lib/links";
 import { rateLimit } from "@/server/rate-limit";
 import { looksLikeSpam } from "@/server/contact/schema";
 import { anon, isDatabaseAvailable } from "@/server/db";
-import { DYM_LINES, composeQuote, dymQuoteSchema, maxarContactSchema, todayBogota } from "./schema";
+import { DYM_LINES, ETHICS_CATEGORIES, PQRS_TYPES, composeQuote, dymQuoteSchema, ethicsSchema, maxarContactSchema, pqrsSchema, todayBogota } from "./schema";
 
 export type LeadState =
   | { status: "idle" }
@@ -17,7 +17,7 @@ export type LeadState =
 
 interface LeadRow {
   brand: "maxar" | "maxifarma" | "dym";
-  type: "contacto" | "cotizacion";
+  type: "contacto" | "cotizacion" | "pqrs" | "etica";
   name: string;
   email: string;
   phone: string | null;
@@ -112,4 +112,39 @@ export async function submitDymQuote(_: LeadState, fd: FormData): Promise<LeadSt
     whatsapp: whatsappUrl(`Solicitud de cotización D&M\n\n${message}`, dym.contact.whatsapp),
     mailto: mailtoUrl(dym.contact.emails[0], `Solicitud de cotización — ${q.organization}`, message),
   };
+}
+
+export async function submitPqrs(_: LeadState, fd: FormData): Promise<LeadState> {
+  const blocked = await guard(fd);
+  if (blocked) return blocked;
+  const p = pqrsSchema.safeParse(Object.fromEntries(["kind", "brand", "name", "email", "phone", "message", "consent"].map((k) => [k, fd.get(k) ?? ""])));
+  if (!p.success) return { status: "invalid", errors: errorsOf(p.error.issues) };
+  const d = p.data;
+  const ref = await store({
+    brand: d.brand, type: "pqrs", name: d.name, email: d.email, phone: d.phone || null, organization: null, nit: null, city: null,
+    message: `[${PQRS_TYPES[d.kind]}] ${d.message}`, details: { pqrs: PQRS_TYPES[d.kind] },
+  });
+  if (ref) return { status: "sent", reference: ref };
+  const c = companyBySlug(d.brand === "maxar" ? "maxifarma" : d.brand);
+  const body = `${PQRS_TYPES[d.kind]}: ${d.message}\n\n${d.name} — ${d.email}`;
+  return { status: "fallback", whatsapp: whatsappUrl(body, c.contact.whatsapp), mailto: mailtoUrl(c.contact.emails[0], `PQRS — ${PQRS_TYPES[d.kind]}`, body) };
+}
+
+/** Línea ética: se guarda solo en la base de datos (sin canales alternos que expongan al denunciante). */
+export async function submitEthics(_: LeadState, fd: FormData): Promise<LeadState> {
+  const blocked = await guard(fd);
+  if (blocked) return blocked;
+  const p = ethicsSchema.safeParse({
+    brand: fd.get("brand") ?? "", category: fd.get("category") ?? "", message: fd.get("message") ?? "",
+    anonymous: fd.get("anonymous") === "on", name: fd.get("name") ?? "", email: fd.get("email") ?? "", consent: fd.get("consent") ?? "",
+  });
+  if (!p.success) return { status: "invalid", errors: errorsOf(p.error.issues) };
+  const d = p.data;
+  const ref = await store({
+    brand: d.brand, type: "etica", name: d.anonymous ? "Reporte anónimo" : d.name, email: d.anonymous ? "" : d.email,
+    phone: null, organization: null, nit: null, city: null,
+    message: d.message, details: { categoria: ETHICS_CATEGORIES[d.category], anonimo: d.anonymous },
+  });
+  if (ref) return { status: "sent", reference: ref };
+  return { status: "blocked", message: "La línea ética aún no está conectada a la base de datos. No se envió ningún dato. Intente más tarde." };
 }

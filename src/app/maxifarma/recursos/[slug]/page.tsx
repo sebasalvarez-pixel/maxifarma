@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { site } from "@/config/site";
 
 export async function generateMetadata({ params }: PageProps<"/maxifarma/recursos/[slug]">): Promise<Metadata> {
-  const p = await getPublishedPost((await params).slug);
+  const p = await getPublishedPost((await params).slug, ["maxifarma"]);
   if (!p) return { title: "Artículo no encontrado", robots: { index: false } };
   return {
     title: p.seo_title || p.title,
@@ -37,7 +37,7 @@ function Body({ text }: { text: string }) {
 }
 
 async function Article({ params }: { params: PageProps<"/maxifarma/recursos/[slug]">["params"] }) {
-  const p = await getPublishedPost((await params).slug);
+  const p = await getPublishedPost((await params).slug, ["maxifarma"]);
   if (!p) notFound();
   const date = new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeZone: "America/Bogota" }).format(new Date(p.published_at));
   return (

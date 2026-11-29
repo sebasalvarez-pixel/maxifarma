@@ -32,5 +32,6 @@ export const legalNav: NavLink[] = [
   { label: "Tratamiento de datos personales", href: "/maxifarma/legal/tratamiento-de-datos" },
   { label: "Términos y condiciones", href: "/maxifarma/legal/terminos" },
   { label: "Política de cookies", href: "/maxifarma/legal/cookies" },
-  { label: "PQR", href: "/maxifarma/legal/pqr" },
+  { label: "PQRS", href: "/pqrs?empresa=maxifarma" },
+  { label: "Línea ética", href: "/linea-etica?empresa=maxifarma" },
 ];
