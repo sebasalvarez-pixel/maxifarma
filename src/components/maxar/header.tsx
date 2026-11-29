@@ -9,8 +9,9 @@ import { cn } from "@/lib/utils";
 
 const nav = [
   { label: "El grupo", href: "/#grupo" },
-  { label: "Nuestras empresas", href: "/#empresas" },
+  { label: "Empresas", href: "/#empresas" },
   { label: "Propósito", href: "/#proposito" },
+  { label: "Valores", href: "/#valores" },
   { label: "Trayectoria", href: "/#trayectoria" },
   { label: "Contacto", href: "/#contacto" },
 ];
@@ -42,13 +43,13 @@ export function MaxarHeader() {
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", scrolled || open ? "bg-mx-ink/95 shadow-[0_1px_0_rgb(246_243_238/0.08)] backdrop-blur" : "bg-transparent")}>
       <div className="on-dark mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="MAXAR Holding Group — Inicio" className="text-[0.95rem]">
-          <MaxarWordmark />
+          <MaxarWordmark priority className="h-8 sm:h-9" />
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-8">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="group relative py-2 text-sm font-medium tracking-wide text-mx-ivory/80 transition-colors hover:text-mx-ivory">
+                <a href={n.href} className="group relative py-2 text-[0.95rem] font-semibold tracking-wide text-white/80 transition-colors hover:text-white">
                   {n.label}
                   <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-mx-bronze transition-transform duration-300 group-hover:scale-x-100" />
                 </a>
@@ -90,7 +91,7 @@ export function MaxarHeader() {
         <ul className="py-4">
           {nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="block border-b border-mx-ivory/10 py-4 font-[family-name:var(--font-display-maxar)] text-2xl text-mx-ivory">
+              <a href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-4 font-[family-name:var(--font-display-maxar)] text-2xl font-semibold uppercase text-white">
                 {n.label}
               </a>
             </li>

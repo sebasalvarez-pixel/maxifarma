@@ -10,15 +10,16 @@ export function MaxarFooter() {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <MaxarWordmark className="text-[1.05rem]" />
-            <p className="mt-8 max-w-sm font-[family-name:var(--font-display-maxar)] text-2xl leading-snug text-mx-ivory/90">{holding.claim}</p>
-            <p className="mt-4 text-sm tracking-wide text-mx-bronze">Innovamos. Crecemos. Transformamos.</p>
+            <MaxarWordmark className="h-11" />
+            <p className="mt-8 max-w-sm font-[family-name:var(--font-display-maxar)] text-3xl font-semibold leading-tight text-white">{holding.claim}</p>
+            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-mx-bronze">{holding.tagline}</p>
+            <p className="mt-6 text-sm text-white/60">{holding.contact.hours}</p>
           </div>
           <div className="grid gap-10 sm:grid-cols-3">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.3em] text-mx-ivory/50">El grupo</h2>
               <ul className="mt-5 space-y-3 text-sm">
-                {[["El grupo", "/#grupo"], ["Nuestras empresas", "/#empresas"], ["Propósito", "/#proposito"], ["Trayectoria", "/#trayectoria"], ["Contacto", "/#contacto"]].map(([l, h]) => (
+                {[["El grupo", "/#grupo"], ["Empresas", "/#empresas"], ["Propósito", "/#proposito"], ["Valores", "/#valores"], ["Contacto", "/#contacto"]].map(([l, h]) => (
                   <li key={h}><a href={h} className="text-mx-ivory/75 hover:text-mx-ivory">{l}</a></li>
                 ))}
               </ul>

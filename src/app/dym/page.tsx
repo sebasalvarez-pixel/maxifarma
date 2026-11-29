@@ -65,6 +65,9 @@ export default function DymHome() {
             <DymTitle id="qs-t" className="text-4xl sm:text-5xl lg:text-6xl">Quiénes somos</DymTitle>
             <p className="mt-8 text-lg leading-relaxed text-dym-ink/85">{dym.about}</p>
             <DymButton href="/dym/nosotros" variant="outline" className="mt-8">Conozca la compañía</DymButton>
+            <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[3px] border-b-4 border-dym-lime">
+              <Image src="/brands/maxar/fotos/equipo-dym.jpg" alt="Equipo de D&M Dotaciones Médicas y Suministros en Neiva" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
           </Reveal>
           <div className="grid content-start gap-4">
             {dym.capacities.map((cap, i) => (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { companyBySlug } from "@/config/group";
 import { dym } from "@/config/dym";
 import { Reveal } from "@/components/ui/reveal";
@@ -15,6 +16,10 @@ export default function NosotrosDym() {
   return (
     <>
       <DymPageHero kicker="Empresa huilense del sector salud" title="Quiénes somos" intro={dym.priority} />
+      <div className="relative h-64 sm:h-96 lg:h-[30rem]">
+        <Image src="/brands/maxar/fotos/equipo-dym.jpg" alt="Talento humano de D&M Dotaciones Médicas y Suministros" fill sizes="100vw" className="object-cover object-[center_40%]" />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#1E9CD7_0_60%,#8FBE3F_60%_100%)]" />
+      </div>
       <section className="py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:px-8">
           <Reveal>

@@ -39,15 +39,19 @@
   --color-warning: var(--mx-warning);
   --color-danger: var(--mx-danger);
 
-  /* MAXAR Holding Group (provisional hasta recibir su manual de marca). */
-  --color-mx-ink: #0E1726;
-  --color-mx-ink-2: #172234;
-  --color-mx-ivory: #F6F3EE;
-  --color-mx-stone: #E6E0D6;
-  --color-mx-bronze: #A9824C;
-  --color-mx-bronze-ink: #7A5A2E;
-  --color-mx-text: #1F2733;
-  --color-mx-muted: #5E6672;
+  /* MAXAR Holding Group — identidad del sitio maxarholding.com
+     (--maxar-navy #0F2040, --maxar-azul #337FAF, --maxar-rojo #DE3226, --maxar-gris #6B7B80).
+     "bronze" = acento coral accesible sobre navy (5:1); "bronze-ink" = coral para texto sobre claro. */
+  --color-mx-ink: #0F2040;
+  --color-mx-ink-2: #102C52;
+  --color-mx-ivory: #F4F6F9;
+  --color-mx-stone: #E8ECF1;
+  --color-mx-bronze: #F26B63;
+  --color-mx-bronze-ink: #C93A32;
+  --color-mx-red: #DE3226;
+  --color-mx-blue: #337FAF;
+  --color-mx-text: #2E3A49;
+  --color-mx-muted: #5C6B7D;
 
   /* D&M — colores exactos del brochure (vigencia ago. 2026). */
   --color-dym-petrol: #0C3B54;
@@ -60,7 +64,8 @@
   --color-dym-line: #D5DDE2;
   --color-dym-mist: #F0F4F6;
 
-  --font-display-maxar: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display-maxar: var(--font-saira-condensed), "Arial Narrow", Arial, sans-serif;
+  --font-body-maxar: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display-dym: var(--font-barlow-condensed), "Arial Narrow", Arial, sans-serif;
   --font-body-dym: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
 
@@ -143,7 +148,7 @@ body {
 }
 .mx-lines {
   background-image:
-    linear-gradient(to right, rgb(246 243 238 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(244 246 249 / 0.06) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%;
 }
 

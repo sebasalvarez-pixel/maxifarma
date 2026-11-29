@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { companies, holding, type CompanySlug } from "@/config/group";
@@ -13,7 +14,7 @@ export function GroupBar({ current, tone = "light" }: { current: CompanySlug; to
     <div className={cn("relative z-[55] border-b text-[0.8125rem]", dark ? "border-white/10 bg-[#071f2d] text-white/75" : "border-line bg-[#f2f4f7] text-ink/70")}>
       <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className={cn("inline-flex items-center gap-2 font-medium transition-colors", dark ? "hover:text-white" : "hover:text-ink")}>
-          <span aria-hidden className="font-[family-name:var(--font-display-maxar)] text-[0.95rem] font-semibold tracking-wide">MAXAR</span>
+          <Image src={dark ? "/brands/maxar/logo-blanco.png" : "/brands/maxar/logo-color.png"} alt="" width={1200} height={373} className="h-4 w-auto" />
           <span className="hidden sm:inline">Una empresa de {holding.name}</span>
           <span className="sm:hidden">Grupo MAXAR</span>
         </Link>
